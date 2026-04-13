@@ -711,8 +711,6 @@
     .scene-05 {
       min-height: 100vh;
       padding: 0 !important;
-      align-items: stretch;
-      justify-content: stretch;
     }
 
     .scene-05 .scene-bg {
@@ -735,7 +733,7 @@
     .focus-map-header {
       position: absolute;
       top: clamp(24px, 4vh, 48px);
-      left: 200px;
+      left: 240px;
       z-index: 10;
     }
 
@@ -756,8 +754,8 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      width: min(70vh, 55vw);
-      height: min(70vh, 55vw);
+      width: min(60vh, 45vw);
+      height: min(60vh, 45vw);
       z-index: 2;
     }
 
@@ -894,11 +892,11 @@
       background: linear-gradient(90deg, rgba(255,255,255,0.15), transparent);
     }
 
-    .axis-pole--moments { top: 14%; left: 200px; color: var(--text-secondary); }
+    .axis-pole--moments { top: 18%; left: 240px; color: var(--text-secondary); }
     .axis-pole--moments::after { top: 50%; left: 110%; width: clamp(16px, 4vw, 60px); }
-    .axis-pole--future { top: 50%; right: 5%; color: var(--text-primary); }
+    .axis-pole--future { top: 50%; right: 60px; color: var(--text-primary); }
     .axis-pole--future::after { top: 50%; right: 110%; width: clamp(16px, 4vw, 60px); background: linear-gradient(270deg, rgba(255,255,255,0.15), transparent); }
-    .axis-pole--heritage { bottom: 8%; left: 200px; color: var(--text-muted); }
+    .axis-pole--heritage { bottom: 12%; left: 240px; color: var(--text-muted); }
     .axis-pole--heritage::after { top: 50%; left: 110%; width: clamp(16px, 3vw, 40px); }
 
     /* Legend */
