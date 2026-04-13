@@ -61,8 +61,15 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--red), var(--magenta), var(--purple), #3355DD, var(--cyan));
+      background: linear-gradient(90deg, var(--red), var(--magenta), var(--purple), #3355DD, var(--cyan), var(--red));
+      background-size: 200% 100%;
+      animation: gradient-bar-shift 6s linear infinite;
       z-index: 10000;
+    }
+
+    @keyframes gradient-bar-shift {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
     }
 
     /* ============================================================
@@ -96,14 +103,23 @@
     ============================================================ */
     .scene-bg {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      inset: -20%;
+      width: 140%;
+      height: 140%;
       background-image: url('assets/gradient-bg.jpg');
       background-size: cover;
       background-position: center;
       pointer-events: none;
       z-index: 0;
+      animation: gradient-drift 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes gradient-drift {
+      0% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(-5%, 3%) scale(1.02); }
+      50% { transform: translate(3%, -4%) scale(1.01); }
+      75% { transform: translate(-3%, -2%) scale(1.03); }
+      100% { transform: translate(5%, 2%) scale(1); }
     }
 
     /* ============================================================
@@ -337,6 +353,7 @@
 
     .scene-01 .scene-bg {
       opacity: 0.85;
+      animation: gradient-drift 16s ease-in-out infinite alternate;
     }
 
     .scene-01 {
@@ -384,6 +401,13 @@
     ============================================================ */
     .scene-02 .scene-bg {
       opacity: 0.15;
+      animation: gradient-drift-2 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes gradient-drift-2 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(6%, -5%) scale(1.04); }
+      100% { transform: translate(-4%, 3%) scale(1.01); }
     }
 
     .scene-02 .floating-ring {
@@ -456,6 +480,13 @@
     .scene-03 .scene-bg {
       opacity: 0.12;
       background-position: right center;
+      animation: gradient-drift-3 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes gradient-drift-3 {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      50% { transform: translate(-4%, 4%) rotate(1deg) scale(1.03); }
+      100% { transform: translate(3%, -3%) rotate(-1deg) scale(1.01); }
     }
 
     .filter-words {
@@ -472,10 +503,18 @@
       text-transform: uppercase;
       line-height: 1.05;
       letter-spacing: -2px;
-      background: linear-gradient(135deg, var(--red), var(--magenta), var(--purple));
+      background: linear-gradient(135deg, var(--red), var(--magenta), var(--purple), var(--red));
+      background-size: 300% 300%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      animation: gradient-text-shift 8s ease-in-out infinite;
+    }
+
+    @keyframes gradient-text-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     .filter-question {
