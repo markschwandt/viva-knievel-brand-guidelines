@@ -484,6 +484,139 @@
       line-height: 1.5;
       color: var(--text-primary);
     }
+
+    /* ============================================================
+       SCENE 04 — THE VISION
+    ============================================================ */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .goal-card {
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+    }
+    .goal-text {
+      font-family: var(--font-headline);
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 12px;
+      line-height: 1.3;
+    }
+    .vision-mantra {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+    .vision-mantra strong {
+      color: var(--text-primary);
+    }
+    .word-clouds {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .word-cloud {
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+    }
+    .cloud-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cloud-word {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .word-cloud-gap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gap-arrow {
+      font-size: 32px;
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ============================================================
+       SCENE 05 — FOCUS MAP
+    ============================================================ */
+    .focus-map {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      width: 100%;
+    }
+    .focus-layer {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .layer-header {
+      margin-bottom: 16px;
+    }
+    .layer-type {
+      font-family: var(--font-headline);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--ev-purple);
+    }
+    .layer-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .focus-item {
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .focus-item.highlight {
+      border-color: rgba(103, 6, 239, 0.3);
+      color: var(--text-primary);
+    }
+    .focus-bridge {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 24px;
+    }
+    .bridge-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(103, 6, 239, 0.3), transparent);
+    }
+    .bridge-label {
+      font-family: var(--font-headline);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--ev-purple);
+    }
   </style>
 </head>
 <body>
@@ -599,10 +732,41 @@
   ============================================================ -->
   <section class="scene scene-04" id="vision">
     <div class="scene-content">
-      <div class="placeholder-content">
-        <span class="placeholder-tag reveal">Scene 04</span>
-        <h2 class="placeholder-title reveal reveal-delay-1">The Vision</h2>
+      <h2 class="headline reveal" style="font-size: clamp(36px, 5vw, 64px);">EV100</h2>
+
+      <div class="goals-grid reveal reveal-delay-1" style="margin-top: 40px;">
+        <div class="goal-card">
+          <div class="label" style="color: var(--ev-red);">External Goal</div>
+          <p class="goal-text">Become THE Top-of-Mind audio brand in 2027</p>
+        </div>
+        <div class="goal-card">
+          <div class="label" style="color: var(--ev-purple);">Internal Goal</div>
+          <p class="goal-text">Close one chapter, start a new one</p>
+        </div>
       </div>
+
+      <p class="vision-mantra reveal reveal-delay-2" style="margin-top: 40px;">
+        Our Past is a lesson. Our Future is a direction.<br>
+        <strong>It is all about living in the Moment.</strong>
+      </p>
+
+      <div class="word-clouds reveal reveal-delay-3" style="margin-top: 48px;">
+        <div class="word-cloud">
+          <div class="label" style="margin-bottom: 16px;">What We Say</div>
+          <div class="cloud-words" id="cloudWeSay"></div>
+        </div>
+        <div class="word-cloud-gap">
+          <div class="gap-arrow">→</div>
+        </div>
+        <div class="word-cloud">
+          <div class="label" style="margin-bottom: 16px;">What They Feel</div>
+          <div class="cloud-words" id="cloudTheyFeel"></div>
+        </div>
+      </div>
+
+      <p class="body-text reveal reveal-delay-4" style="margin-top: 40px; font-size: 15px;">
+        <strong style="color: var(--text-primary);">The gap:</strong> We talk about content, campaigns, and product. They care about trust, belonging, and meaning. EV100 bridges this by centering human stories — not corporate milestones.
+      </p>
     </div>
   </section>
 
@@ -611,9 +775,53 @@
   ============================================================ -->
   <section class="scene scene-05" id="focus-map">
     <div class="scene-content">
-      <div class="placeholder-content">
-        <span class="placeholder-tag reveal">Scene 05</span>
-        <h2 class="placeholder-title reveal reveal-delay-1">Focus Map</h2>
+      <p class="label reveal">Program Architecture</p>
+      <h2 class="subheadline reveal reveal-delay-1" style="margin-top: 16px;">FOCUS MAP</h2>
+
+      <div class="focus-map reveal reveal-delay-2" style="margin-top: 48px;">
+        <div class="focus-layer">
+          <div class="layer-header">
+            <span class="layer-type">Story</span>
+          </div>
+          <div class="layer-items">
+            <div class="focus-item">Meet the Moments</div>
+            <div class="focus-item">100 Stories</div>
+            <div class="focus-item">EV Historians</div>
+            <div class="focus-item">Human Stories</div>
+          </div>
+        </div>
+
+        <div class="focus-bridge reveal reveal-delay-3">
+          <div class="bridge-line"></div>
+          <div class="bridge-label">AOTY</div>
+          <div class="bridge-line"></div>
+        </div>
+
+        <div class="focus-layer">
+          <div class="layer-header">
+            <span class="layer-type">Experience</span>
+          </div>
+          <div class="layer-items">
+            <div class="focus-item highlight">AOTY Concerts</div>
+            <div class="focus-item highlight">AOTY Summer Sessions</div>
+            <div class="focus-item">Future of Audio Events</div>
+            <div class="focus-item">Future of Audio Workshops</div>
+            <div class="focus-item">Wall of Sound</div>
+            <div class="focus-item">Future of Audio Community</div>
+          </div>
+        </div>
+
+        <div class="focus-layer">
+          <div class="layer-header">
+            <span class="layer-type">Product / Ecosystem</span>
+          </div>
+          <div class="layer-items">
+            <div class="focus-item">Moments Product Videos</div>
+            <div class="focus-item">AOTY Finalists</div>
+            <div class="focus-item">Gen EV TikTok</div>
+            <div class="focus-item">Gen EV</div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -708,6 +916,39 @@
     }, { threshold: 0.5 });
 
     document.querySelectorAll('.stat-number[data-count]').forEach(el => countObserver.observe(el));
+
+    // --- Word clouds ---
+    const weSayWords = ['CONTENT', 'BRAND', 'PRODUCT', 'CAMPAIGN', 'EVENTS', 'STORYTELLING', 'SOCIAL', 'HISTORY', 'HERITAGE', 'CENTENNIAL', 'CELEBRATION', 'INNOVATION'];
+    const theyFeelWords = ['BELONGING', 'TRUST', 'MEANING', 'MUSIC', 'MOMENTS', 'RESPECT', 'CRAFT', 'FUTURE', 'COMMUNITY', 'PASSION', 'EXPERIENCE', 'ARTISTS'];
+
+    function populateCloud(containerId, words) {
+      const container = document.getElementById(containerId);
+      words.forEach((word, i) => {
+        const el = document.createElement('span');
+        el.className = 'cloud-word';
+        el.textContent = word;
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(10px)';
+        el.style.transitionDelay = `${i * 0.08}s`;
+        container.appendChild(el);
+      });
+    }
+
+    populateCloud('cloudWeSay', weSayWords);
+    populateCloud('cloudTheyFeel', theyFeelWords);
+
+    const cloudObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.cloud-word').forEach(w => {
+            w.style.opacity = '1';
+            w.style.transform = 'translateY(0)';
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.word-clouds').forEach(el => cloudObserver.observe(el));
   </script>
 
 </body>
