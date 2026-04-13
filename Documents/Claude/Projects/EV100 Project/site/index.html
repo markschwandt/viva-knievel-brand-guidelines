@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV100 — Eindhoven</title>
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES
+    ============================================================ */
+    :root {
+      --ev-red: #ED1C24;
+      --ev-purple: #6706EF;
+      --ev-blue: #1EA0D2;
+      --bg-base: #0D0D0D;
+      --text-primary: #FFFFFF;
+      --text-secondary: rgba(255, 255, 255, 0.6);
+      --font-headline: 'Berthold Akzidenz Grotesk Pro', 'Arial Black', 'Helvetica Neue', sans-serif;
+      --font-body: 'Berthold Akzidenz Grotesk Pro', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ============================================================
+       RESET
+    ============================================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ============================================================
+       BASE
+    ============================================================ */
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       GRAIN TEXTURE OVERLAY
+    ============================================================ */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ============================================================
+       SCENES
+    ============================================================ */
+    .scene {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 120px;
+      overflow: hidden;
+    }
+
+    .scene-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    /* ============================================================
+       SCENE BACKGROUND GRADIENTS
+    ============================================================ */
+
+    /* Scene 01 — Hero: Animated red + purple + blue */
+    .scene-01::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(237, 28, 36, 0.3) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(103, 6, 239, 0.2) 0%, transparent 60%),
+        radial-gradient(ellipse at 60% 80%, rgba(30, 160, 210, 0.1) 0%, transparent 50%);
+      z-index: 0;
+      animation: heroGradientShift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroGradientShift {
+      0% {
+        background:
+          radial-gradient(ellipse at 20% 50%, rgba(237, 28, 36, 0.3) 0%, transparent 60%),
+          radial-gradient(ellipse at 80% 30%, rgba(103, 6, 239, 0.2) 0%, transparent 60%),
+          radial-gradient(ellipse at 60% 80%, rgba(30, 160, 210, 0.1) 0%, transparent 50%);
+      }
+      100% {
+        background:
+          radial-gradient(ellipse at 40% 60%, rgba(237, 28, 36, 0.25) 0%, transparent 55%),
+          radial-gradient(ellipse at 70% 20%, rgba(103, 6, 239, 0.25) 0%, transparent 65%),
+          radial-gradient(ellipse at 30% 70%, rgba(30, 160, 210, 0.15) 0%, transparent 55%);
+      }
+    }
+
+    /* Scene 02 — Opportunity: Red at 15% opacity */
+    .scene-02::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 40%, rgba(237, 28, 36, 0.15) 0%, transparent 65%),
+        radial-gradient(ellipse at 75% 70%, rgba(237, 28, 36, 0.08) 0%, transparent 50%);
+      z-index: 0;
+    }
+
+    /* Scene 03 — Filter: Red → Purple blend */
+    .scene-03::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(237, 28, 36, 0.2) 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 65%, rgba(103, 6, 239, 0.2) 0%, transparent 55%);
+      z-index: 0;
+    }
+
+    /* Scene 04 — Vision: Purple dominant */
+    .scene-04::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 40%, rgba(103, 6, 239, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 15% 70%, rgba(103, 6, 239, 0.15) 0%, transparent 50%);
+      z-index: 0;
+    }
+
+    /* Scene 05 — Focus Map: Purple → Blue blend */
+    .scene-05::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 25% 45%, rgba(103, 6, 239, 0.2) 0%, transparent 55%),
+        radial-gradient(ellipse at 75% 55%, rgba(30, 160, 210, 0.2) 0%, transparent 55%);
+      z-index: 0;
+    }
+
+    /* Scene 06 — Artist of the Year: Blue dominant */
+    .scene-06::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 60% 35%, rgba(30, 160, 210, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 70%, rgba(30, 160, 210, 0.15) 0%, transparent 50%);
+      z-index: 0;
+    }
+
+    /* Scene 07 — Program: Blue with purple hints */
+    .scene-07::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 40% 30%, rgba(30, 160, 210, 0.2) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 70%, rgba(103, 6, 239, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 15% 55%, rgba(30, 160, 210, 0.1) 0%, transparent 45%);
+      z-index: 0;
+    }
+
+    /* ============================================================
+       TYPOGRAPHY
+    ============================================================ */
+    .headline {
+      font-family: var(--font-headline);
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -2px;
+    }
+
+    .subheadline {
+      font-family: var(--font-headline);
+      font-size: clamp(24px, 4vw, 44px);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .stat-number {
+      font-family: var(--font-headline);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .body-text {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--text-secondary);
+    }
+
+    /* ============================================================
+       SCROLL-TRIGGERED REVEAL ANIMATIONS
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+    .reveal-delay-4 { transition-delay: 0.6s; }
+    .reveal-delay-5 { transition-delay: 0.75s; }
+
+    /* ============================================================
+       FIXED LEFT-SIDE NAVIGATION
+    ============================================================ */
+    .side-nav {
+      position: fixed;
+      left: 40px;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .nav-logo {
+      position: fixed;
+      top: 32px;
+      left: 32px;
+      z-index: 1001;
+    }
+
+    .nav-logo-img {
+      height: 24px;
+      width: auto;
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+
+    .nav-logo-img:hover {
+      opacity: 1;
+    }
+
+    .nav-track {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-left: 6px;
+    }
+
+    .nav-line {
+      position: absolute;
+      left: 9px;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      transition: background 0.4s, box-shadow 0.4s, transform 0.4s;
+      flex-shrink: 0;
+    }
+
+    .nav-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.3);
+      transition: color 0.4s;
+      white-space: nowrap;
+    }
+
+    .nav-item.active .nav-dot {
+      transform: scale(1.4);
+    }
+
+    .nav-item.active .nav-label {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .nav-item:hover .nav-label {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Active dot color per section */
+    .nav-item.active[data-section="hero"] .nav-dot,
+    .nav-item.active[data-section="opportunity"] .nav-dot {
+      background: var(--ev-red);
+      box-shadow: 0 0 12px rgba(237, 28, 36, 0.5);
+    }
+
+    .nav-item.active[data-section="filter"] .nav-dot {
+      background: #b906ef;
+      box-shadow: 0 0 12px rgba(185, 6, 239, 0.5);
+    }
+
+    .nav-item.active[data-section="vision"] .nav-dot {
+      background: var(--ev-purple);
+      box-shadow: 0 0 12px rgba(103, 6, 239, 0.5);
+    }
+
+    .nav-item.active[data-section="focus-map"] .nav-dot {
+      background: #3c6fd8;
+      box-shadow: 0 0 12px rgba(60, 111, 216, 0.5);
+    }
+
+    .nav-item.active[data-section="artist-of-the-year"] .nav-dot,
+    .nav-item.active[data-section="program"] .nav-dot {
+      background: var(--ev-blue);
+      box-shadow: 0 0 12px rgba(30, 160, 210, 0.5);
+    }
+
+    /* ============================================================
+       HERO — SCENE 01
+    ============================================================ */
+    .scene-01 {
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(120px, 20vw, 280px);
+      line-height: 0.85;
+      letter-spacing: -8px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-ev {
+      display: block;
+      color: rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-100 {
+      display: block;
+      color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ============================================================
+       PLACEHOLDER SCENES (2–7)
+    ============================================================ */
+    .placeholder-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .placeholder-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: rgba(255, 255, 255, 0.25);
+      font-family: var(--font-body);
+    }
+
+    .placeholder-title {
+      font-family: var(--font-headline);
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -1px;
+      color: rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       FIXED LEFT-SIDE NAVIGATION
+  ============================================================ -->
+  <nav class="side-nav" id="sideNav">
+    <a href="/" class="nav-logo">
+      <img src="assets/ev-logo-white.svg" alt="Electro-Voice" class="nav-logo-img">
+    </a>
+    <div class="nav-track">
+      <div class="nav-line"></div>
+      <a href="#hero" class="nav-item active" data-section="hero">
+        <span class="nav-dot"></span>
+        <span class="nav-label">EV100</span>
+      </a>
+      <a href="#opportunity" class="nav-item" data-section="opportunity">
+        <span class="nav-dot"></span>
+        <span class="nav-label">The Opportunity</span>
+      </a>
+      <a href="#filter" class="nav-item" data-section="filter">
+        <span class="nav-dot"></span>
+        <span class="nav-label">The Filter</span>
+      </a>
+      <a href="#vision" class="nav-item" data-section="vision">
+        <span class="nav-dot"></span>
+        <span class="nav-label">The Vision</span>
+      </a>
+      <a href="#focus-map" class="nav-item" data-section="focus-map">
+        <span class="nav-dot"></span>
+        <span class="nav-label">Focus Map</span>
+      </a>
+      <a href="#artist-of-the-year" class="nav-item" data-section="artist-of-the-year">
+        <span class="nav-dot"></span>
+        <span class="nav-label">Artist of the Year</span>
+      </a>
+      <a href="#program" class="nav-item" data-section="program">
+        <span class="nav-dot"></span>
+        <span class="nav-label">The Program</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       SCENE 01 — HERO
+  ============================================================ -->
+  <section class="scene scene-01" id="hero">
+    <div class="scene-content">
+      <div class="hero-title">
+        <span class="hero-ev">EV</span>
+        <span class="hero-100">100</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 02 — THE OPPORTUNITY
+  ============================================================ -->
+  <section class="scene scene-02" id="opportunity">
+    <div class="scene-content">
+      <div class="placeholder-content">
+        <span class="placeholder-tag reveal">Scene 02</span>
+        <h2 class="placeholder-title reveal reveal-delay-1">The Opportunity</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 03 — THE FILTER
+  ============================================================ -->
+  <section class="scene scene-03" id="filter">
+    <div class="scene-content">
+      <div class="placeholder-content">
+        <span class="placeholder-tag reveal">Scene 03</span>
+        <h2 class="placeholder-title reveal reveal-delay-1">The Filter</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 04 — THE VISION
+  ============================================================ -->
+  <section class="scene scene-04" id="vision">
+    <div class="scene-content">
+      <div class="placeholder-content">
+        <span class="placeholder-tag reveal">Scene 04</span>
+        <h2 class="placeholder-title reveal reveal-delay-1">The Vision</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 05 — FOCUS MAP
+  ============================================================ -->
+  <section class="scene scene-05" id="focus-map">
+    <div class="scene-content">
+      <div class="placeholder-content">
+        <span class="placeholder-tag reveal">Scene 05</span>
+        <h2 class="placeholder-title reveal reveal-delay-1">Focus Map</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 06 — ARTIST OF THE YEAR
+  ============================================================ -->
+  <section class="scene scene-06" id="artist-of-the-year">
+    <div class="scene-content">
+      <div class="placeholder-content">
+        <span class="placeholder-tag reveal">Scene 06</span>
+        <h2 class="placeholder-title reveal reveal-delay-1">Artist of the Year</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 07 — THE PROGRAM
+  ============================================================ -->
+  <section class="scene scene-07" id="program">
+    <div class="scene-content">
+      <div class="placeholder-content">
+        <span class="placeholder-tag reveal">Scene 07</span>
+        <h2 class="placeholder-title reveal reveal-delay-1">The Program</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // --- Navigation scroll highlighting ---
+    const navItems = document.querySelectorAll('.nav-item');
+    const sections = document.querySelectorAll('.scene');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navItems.forEach(item => item.classList.remove('active'));
+          const activeItem = document.querySelector(`.nav-item[data-section="${entry.target.id}"]`);
+          if (activeItem) activeItem.classList.add('active');
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sections.forEach(section => navObserver.observe(section));
+
+    // --- Click to jump ---
+    navItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = item.getAttribute('data-section');
+        const target = document.getElementById(targetId);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // --- Scroll-triggered reveals ---
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+</html>
