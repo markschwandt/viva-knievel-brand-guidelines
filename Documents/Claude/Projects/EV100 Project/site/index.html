@@ -867,10 +867,7 @@
       font-size: clamp(14px, 1.8vw, 22px);
       letter-spacing: 0.1em;
       z-index: 10;
-      opacity: 0;
-      transition: opacity 0.8s var(--ease-out-expo);
     }
-    .axis-pole.visible { opacity: 1; }
 
     .axis-pole::after {
       content: '';
@@ -1463,9 +1460,9 @@
     <!-- Ring System -->
     <div class="ring-system" id="ringSystem">
       <!-- Axis poles — inside ring system for correct centering -->
-      <div class="axis-pole axis-pole--moments reveal reveal-delay-2">MOMENTS</div>
-      <div class="axis-pole axis-pole--future reveal reveal-delay-3">FUTURE</div>
-      <div class="axis-pole axis-pole--heritage reveal reveal-delay-3">HERITAGE</div>
+      <div class="axis-pole axis-pole--moments">MOMENTS</div>
+      <div class="axis-pole axis-pole--future">FUTURE</div>
+      <div class="axis-pole axis-pole--heritage">HERITAGE</div>
       <div class="ring ring--outer"></div>
       <div class="ring ring--mid"></div>
       <div class="ring ring--inner"></div>
