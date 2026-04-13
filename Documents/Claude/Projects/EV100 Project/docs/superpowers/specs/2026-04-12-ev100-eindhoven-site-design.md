@@ -130,9 +130,8 @@ A single-page cinematic scroll experience that transforms the EV100 Eindhoven le
 - Note: "Each tier has its own channel personality. The system produces volume. The filter ensures quality."
 - **Program Ownership** (External / Internal / Mixternal) — second beat within this scene:
   - External (red accent): Artist of the Year story, Meet the Moments campaign, full social media calendar, multi-channel storytelling, high-volume UGC, "Moments" at center / "Future" as direction / "Heritage" as supporting
-  - Mixternal (purple bridge): Connecting element between the two columns
-  - Internal (blue accent): 100 Stories for 100 Years, "Our Moments" campaign (internal & HR-lead), regular town hall segments from mid-2026, content series spotlighting the team, reward employee engagement
-  - Replaces the puzzle-piece visual from Marta's original slide with a clean three-column layout using glass cards and brand-colored accents
+  - Mixternal (purple accent): 100 Stories for 100 Years, "Our Moments" campaign (internal & HR-lead), regular town hall segments from mid-2026, content series spotlighting the team, reward employee engagement
+  - Replaces the puzzle-piece visual from Marta's original slide with a clean two-column layout using glass cards and brand-colored accents
 
 ## Responsive Behavior
 - Desktop-first (this is a boardroom presentation)

@@ -1310,10 +1310,6 @@ Replace Scene 07 `<div class="scene-content">` contents. This section also may n
 
     <div class="ownership-col ownership-mixternal">
       <div class="ownership-header" style="color: var(--ev-purple);">MIXTERNAL</div>
-    </div>
-
-    <div class="ownership-col ownership-internal">
-      <div class="ownership-header" style="color: var(--ev-blue);">INTERNAL</div>
       <div class="ownership-items">
         <div class="ownership-lead">
           <span class="ownership-num">1.</span> "100 Stories for 100 Years"
@@ -1423,7 +1419,7 @@ Replace Scene 07 `<div class="scene-content">` contents. This section also may n
 /* External / Internal / Mixternal */
 .ownership-grid {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 24px;
   align-items: stretch;
 }
@@ -1434,15 +1430,8 @@ Replace Scene 07 `<div class="scene-content">` contents. This section also may n
   border-radius: 12px;
 }
 .ownership-mixternal {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(103, 6, 239, 0.06);
+  background: rgba(103, 6, 239, 0.04);
   border-color: rgba(103, 6, 239, 0.2);
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  letter-spacing: 4px;
 }
 .ownership-header {
   font-family: var(--font-headline);
@@ -1493,9 +1482,6 @@ Replace Scene 07 `<div class="scene-content">` contents. This section also may n
 }
 .ownership-external {
   border-color: rgba(237, 28, 36, 0.15);
-}
-.ownership-internal {
-  border-color: rgba(30, 160, 210, 0.15);
 }
 ```
 
@@ -1590,7 +1576,6 @@ Ensure each scene's `::before` has its gradient background defined. Add or refin
   .tiers-grid { grid-template-columns: repeat(3, 1fr); }
   .aoty-pipeline { justify-content: center; }
   .ownership-grid { grid-template-columns: 1fr; }
-  .ownership-mixternal { writing-mode: horizontal-tb; padding: 12px 24px; }
 }
 
 @media (max-width: 768px) {
