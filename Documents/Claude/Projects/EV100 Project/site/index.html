@@ -361,15 +361,32 @@
     }
 
     .hero-orb {
-      width: clamp(30px, 4vw, 55px);
-      left: 50%;
-      top: 50%;
-      margin-left: clamp(-30px, -1.5vw, -10px);
-      margin-top: clamp(-90px, -9vw, -55px);
-      opacity: 0.7;
-      animation: float-slow 6s ease-in-out infinite;
-      z-index: 4;
+      display: none;
     }
+
+    .hero-100 {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-orb-dot {
+      position: absolute;
+      width: 0.32em;
+      height: 0.32em;
+      object-fit: contain;
+      bottom: 100%;
+      left: 0.12em;
+      margin-bottom: 0.02em;
+      opacity: 0.85;
+      filter: drop-shadow(0 0 30px rgba(123, 0, 255, 0.6));
+      z-index: 5;
+    }
+
+    /* Ensure hero doesn't clip the orb above the text */
+    .scene-01 { overflow: visible; }
+    .scene-01 .scene-content { overflow: visible; }
+    .hero-title { overflow: visible; }
+    .hero-100 { overflow: visible; }
 
     .hero-title {
       font-family: var(--font-display);
@@ -1277,7 +1294,7 @@
     </div>
     <div class="scene-content" style="text-align: center;">
       <div class="hero-title reveal">
-        <span>EV</span><span>100</span>
+        <span>EV</span><span class="hero-100"><img src="assets/orb-purple.png" alt="" class="hero-orb-dot">100</span>
       </div>
       <div class="hero-subtitle reveal reveal-delay-2">The Centennial Program</div>
     </div>
