@@ -1285,6 +1285,51 @@ Replace Scene 07 `<div class="scene-content">` contents. This section also may n
     Each tier has its own channel personality. The system produces volume. The filter ensures quality.
   </p>
 </div>
+
+<!-- External / Internal / Mixternal -->
+<div class="ownership-split reveal reveal-delay-4" style="margin-top: 72px;">
+  <h3 class="label" style="margin-bottom: 24px;">Program Ownership</h3>
+  <div class="ownership-grid">
+    <div class="ownership-col ownership-external">
+      <div class="ownership-header" style="color: var(--ev-red);">EXTERNAL</div>
+      <div class="ownership-items">
+        <div class="ownership-lead">
+          <span class="ownership-num">1.</span> "Artist of the Year" story
+        </div>
+        <div class="ownership-lead">
+          <span class="ownership-num">2.</span> "Meet the Moments" campaign
+        </div>
+      </div>
+      <ul class="ownership-details">
+        <li>Full social media calendar</li>
+        <li>Multi-channel storytelling</li>
+        <li>High-volume of User-Generated Content</li>
+        <li>"Moments" at the center; "Future" as a new direction; "Heritage" as supporting content</li>
+      </ul>
+    </div>
+
+    <div class="ownership-col ownership-mixternal">
+      <div class="ownership-header" style="color: var(--ev-purple);">MIXTERNAL</div>
+    </div>
+
+    <div class="ownership-col ownership-internal">
+      <div class="ownership-header" style="color: var(--ev-blue);">INTERNAL</div>
+      <div class="ownership-items">
+        <div class="ownership-lead">
+          <span class="ownership-num">1.</span> "100 Stories for 100 Years"
+        </div>
+        <div class="ownership-lead">
+          <span class="ownership-num">2.</span> "Our Moments" campaign — internal &amp; HR-lead
+        </div>
+      </div>
+      <ul class="ownership-details">
+        <li>Regular town hall segments from mid-2026 onwards</li>
+        <li>Content series and channel strategy allowing more spotlight on the Team</li>
+        <li>Reward employee engagement</li>
+      </ul>
+    </div>
+  </div>
+</div>
 ```
 
 - [ ] **Step 2: Add program CSS**
@@ -1373,6 +1418,84 @@ Replace Scene 07 `<div class="scene-content">` contents. This section also may n
   font-size: 13px;
   color: var(--text-secondary);
   line-height: 1.4;
+}
+
+/* External / Internal / Mixternal */
+.ownership-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+.ownership-col {
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+}
+.ownership-mixternal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(103, 6, 239, 0.06);
+  border-color: rgba(103, 6, 239, 0.2);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 4px;
+}
+.ownership-header {
+  font-family: var(--font-headline);
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+.ownership-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.ownership-lead {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.ownership-num {
+  color: var(--text-secondary);
+  margin-right: 4px;
+}
+.ownership-details {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ownership-details li {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  padding-left: 16px;
+  position: relative;
+}
+.ownership-details li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+.ownership-external {
+  border-color: rgba(237, 28, 36, 0.15);
+}
+.ownership-internal {
+  border-color: rgba(30, 160, 210, 0.15);
 }
 ```
 
@@ -1466,6 +1589,8 @@ Ensure each scene's `::before` has its gradient background defined. Add or refin
   .timeline::before { display: none; }
   .tiers-grid { grid-template-columns: repeat(3, 1fr); }
   .aoty-pipeline { justify-content: center; }
+  .ownership-grid { grid-template-columns: 1fr; }
+  .ownership-mixternal { writing-mode: horizontal-tb; padding: 12px 24px; }
 }
 
 @media (max-width: 768px) {
