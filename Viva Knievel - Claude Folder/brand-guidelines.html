@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viva Knievel — Brand Guidelines</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --viva-red: #C01823;
+    --viva-red-dark: #8a1019;
+    --viva-gold: #AC892F;
+    --viva-gold-light: #c9a84a;
+    --viva-gold-pale: #e8d9a8;
+    --viva-black: #0a0a0a;
+    --viva-white: #ffffff;
+    --viva-cream: #f5f0e6;
+    --font-display: 'Barlow Condensed', 'Arial Black', 'Helvetica Neue', sans-serif;
+    --font-body: 'Arial Black', 'Helvetica Neue Bold', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--viva-black);
+    color: var(--viva-white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ========== GLOBAL DISPLAY FONT WEIGHT ========== */
+  .hero-title,
+  .hero-subtitle,
+  .hero-tagline,
+  .section-number,
+  .section-label,
+  .section-heading,
+  .color-swatch__name,
+  .voice-table__header,
+  .tagline-hero,
+  .principle-card__number,
+  .principle-card__title,
+  .type-specimen__label,
+  .type-specimen__sample--display,
+  .type-specimen__sample--heading,
+  .logo-card__label,
+  .dos-column h3,
+  .donts-column h3,
+  .phrase-tag,
+  .tone-matrix th,
+  .tone-matrix td:first-child,
+  .template-card__title,
+  .template-card__example,
+  .bio-quote,
+  .sb-card__title,
+  .footer-text {
+    font-weight: 900;
+  }
+  .section-label,
+  .type-specimen__label,
+  .logo-card__label,
+  .footer-text {
+    font-weight: 700;
+  }
+
+  /* ========== STAR BULLET REPLACEMENT ========== */
+  ul.star-list { list-style: none; padding: 0; }
+  ul.star-list li {
+    position: relative;
+    padding-left: 2em;
+    margin-bottom: 0.75em;
+    line-height: 1.6;
+  }
+  ul.star-list li::before {
+    content: '\2605';
+    position: absolute;
+    left: 0;
+    color: var(--viva-gold);
+    font-size: 1.1em;
+  }
+
+  /* ========== DIAGONAL STRIPE PATTERN ========== */
+  .stripe-divider {
+    height: 60px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--viva-red),
+      var(--viva-red) 12px,
+      var(--viva-gold) 12px,
+      var(--viva-gold) 24px,
+      var(--viva-red) 24px,
+      var(--viva-red) 36px,
+      var(--viva-black) 36px,
+      var(--viva-black) 48px
+    );
+    position: relative;
+  }
+  .stripe-divider::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.3));
+  }
+
+  /* ========== HERO SECTION ========== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--viva-black);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(192,24,35,0.15) 0%, transparent 50%);
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .hero-corner-tl, .hero-corner-br {
+    position: absolute;
+    width: 0; height: 0;
+    z-index: 1;
+  }
+  .hero-corner-tl {
+    top: 0; left: 0;
+    border-top: 200px solid var(--viva-red);
+    border-right: 200px solid transparent;
+  }
+  .hero-corner-br {
+    bottom: 0; right: 0;
+    border-bottom: 200px solid var(--viva-gold);
+    border-left: 200px solid transparent;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .hero-logo {
+    width: min(500px, 80vw);
+    margin-bottom: 2rem;
+    filter: drop-shadow(0 0 40px rgba(192,24,35,0.4));
+    animation: logo-entrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  @keyframes logo-entrance {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--viva-gold);
+    margin-bottom: 0.5em;
+    animation: fade-up 1s 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 0.95;
+    color: var(--viva-white);
+    animation: fade-up 1s 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .hero-tagline {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--viva-red);
+    letter-spacing: 0.05em;
+    margin-top: 1.5em;
+    animation: fade-up 1s 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  @keyframes fade-up {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== SECTION STYLES ========== */
+  .section {
+    padding: clamp(4rem, 10vw, 8rem) clamp(2rem, 8vw, 6rem);
+    position: relative;
+  }
+
+  .section--white {
+    background: var(--viva-white);
+    color: var(--viva-black);
+  }
+
+  .section--cream {
+    background: var(--viva-cream);
+    color: var(--viva-black);
+  }
+
+  .section--dark {
+    background: var(--viva-black);
+    color: var(--viva-white);
+  }
+
+  .section--red {
+    background: var(--viva-red);
+    color: var(--viva-white);
+  }
+
+  .section--gold {
+    background: var(--viva-gold);
+    color: var(--viva-black);
+  }
+
+  .section-number {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 15vw, 12rem);
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0.08;
+    position: absolute;
+    top: 1rem;
+    right: 2rem;
+    pointer-events: none;
+    user-select: none;
+  }
+  .section--white .section-number,
+  .section--cream .section-number { color: var(--viva-red); opacity: 0.06; }
+  .section--red .section-number { color: var(--viva-black); opacity: 0.1; }
+
+  .section-label {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--viva-gold);
+    margin-bottom: 0.5em;
+  }
+  .section--white .section-label,
+  .section--cream .section-label { color: var(--viva-red); }
+  .section--red .section-label { color: var(--viva-gold-pale); }
+  .section--gold .section-label { color: var(--viva-red-dark); }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    margin-bottom: 1em;
+  }
+
+  .section-body {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    line-height: 1.8;
+    max-width: 800px;
+  }
+  .section-body p { margin-bottom: 1.2em; }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+
+  /* ========== COLOR SWATCHES ========== */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .color-swatch {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--viva-white);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+  }
+
+  .color-swatch__preview {
+    height: 160px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .color-swatch__preview .star {
+    font-size: 3rem;
+    opacity: 0.3;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .color-swatch__info {
+    padding: 1.2rem 1.5rem;
+    color: var(--viva-black);
+  }
+
+  .color-swatch__name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3em;
+  }
+
+  .color-swatch__hex {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 0.2em;
+  }
+
+  .color-swatch__rgb {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: #999;
+  }
+
+  .color-swatch__usage {
+    font-family: Georgia, serif;
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 0.7em;
+    line-height: 1.5;
+  }
+
+  /* ========== WE ARE / WE ARE NOT TABLE ========== */
+  .voice-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 2rem;
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 900px;
+  }
+
+  .voice-table__header {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+  }
+  .voice-table__header--yes {
+    background: var(--viva-red);
+    color: var(--viva-white);
+  }
+  .voice-table__header--no {
+    background: #333;
+    color: #888;
+  }
+
+  .voice-table__cell {
+    padding: 1rem 1.5rem;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .voice-table__cell--yes {
+    background: rgba(192,24,35,0.1);
+    color: var(--viva-white);
+  }
+  .voice-table__cell--no {
+    background: rgba(255,255,255,0.02);
+    color: #777;
+  }
+
+  /* ========== TAGLINE DISPLAY ========== */
+  .tagline-hero {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 10vw, 8rem);
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-align: center;
+    padding: clamp(4rem, 10vw, 8rem) 2rem;
+    position: relative;
+  }
+
+  .tagline-hero span {
+    display: block;
+  }
+
+  .tagline-hero .line1 { color: var(--viva-gold); }
+  .tagline-hero .line2 { color: var(--viva-white); }
+  .tagline-hero .line3 { color: var(--viva-red); }
+
+  /* ========== VOICE PRINCIPLES ========== */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .principle-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(172,137,47,0.2);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .principle-card:hover {
+    border-color: var(--viva-gold);
+    transform: translateY(-4px);
+  }
+
+  .principle-card__number {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--viva-red);
+    line-height: 1;
+    margin-bottom: 0.3em;
+  }
+
+  .principle-card__title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--viva-gold);
+    margin-bottom: 0.7em;
+  }
+
+  .principle-card__body {
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #ccc;
+  }
+
+  /* ========== TYPOGRAPHY SPECIMEN ========== */
+  .type-specimen {
+    margin-top: 2rem;
+  }
+
+  .type-specimen__row {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(172,137,47,0.15);
+    flex-wrap: wrap;
+  }
+
+  .type-specimen__label {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--viva-gold);
+    min-width: 140px;
+  }
+
+  .type-specimen__sample--display {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 4rem);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--viva-red);
+  }
+
+  .type-specimen__sample--heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .type-specimen__sample--body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 500px;
+  }
+
+  .type-specimen__sample--serif {
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 500px;
+    color: #ccc;
+  }
+
+  /* ========== LOGO SECTION ========== */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+
+  .logo-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-card--dark {
+    background: var(--viva-black);
+    border: 1px solid rgba(172,137,47,0.2);
+  }
+
+  .logo-card svg {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+  }
+
+  .logo-card__label {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+    color: #999;
+  }
+
+  .logo-card--dark .logo-card__label { color: #666; }
+
+  /* ========== DO / DON'T SECTION ========== */
+  .dos-donts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+
+  .dos-column h3, .donts-column h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.2em;
+    padding-bottom: 0.5em;
+    border-bottom: 3px solid;
+  }
+
+  .dos-column h3 { color: var(--viva-gold); border-color: var(--viva-gold); }
+  .donts-column h3 { color: var(--viva-red); border-color: var(--viva-red); }
+
+  .dos-column li::before { content: '\2605'; color: var(--viva-gold) !important; }
+  .donts-column li::before { content: '\2716'; color: var(--viva-red) !important; font-size: 0.9em; }
+
+  /* ========== PHRASE BANK ========== */
+  .phrase-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .phrase-tag {
+    font-family: var(--font-display);
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.6em 1.2em;
+    border: 2px solid var(--viva-gold);
+    border-radius: 50px;
+    color: var(--viva-gold);
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .phrase-tag:hover {
+    background: var(--viva-gold);
+    color: var(--viva-black);
+  }
+
+  .phrase-tag--red {
+    border-color: var(--viva-red);
+    color: var(--viva-red);
+  }
+  .phrase-tag--red:hover {
+    background: var(--viva-red);
+    color: var(--viva-white);
+  }
+
+  /* ========== TONE MATRIX ========== */
+  .tone-matrix {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 2rem;
+  }
+
+  .tone-matrix table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 700px;
+  }
+
+  .tone-matrix th {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1rem 1.2rem;
+    text-align: left;
+    background: rgba(172,137,47,0.15);
+    color: var(--viva-gold);
+    border-bottom: 2px solid var(--viva-gold);
+  }
+
+  .tone-matrix td {
+    font-family: Georgia, serif;
+    font-size: 0.9rem;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .tone-matrix td:first-child {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+    color: var(--viva-red);
+    white-space: nowrap;
+  }
+
+  .tone-matrix .energy-bar {
+    display: inline-block;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--viva-red), var(--viva-gold));
+    vertical-align: middle;
+  }
+
+  /* ========== COPY TEMPLATES ========== */
+  .template-card {
+    background: rgba(172,137,47,0.05);
+    border-left: 4px solid var(--viva-gold);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .template-card__title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--viva-gold);
+    margin-bottom: 1em;
+  }
+
+  .template-card__example {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    line-height: 1.5;
+    color: var(--viva-white);
+  }
+
+  .template-card__example .placeholder {
+    color: var(--viva-gold);
+    opacity: 0.7;
+  }
+
+  /* ========== BIO QUOTE ========== */
+  .bio-quote {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    line-height: 1.6;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    max-width: 900px;
+    position: relative;
+    padding: 2rem 0;
+  }
+
+  .bio-quote::before {
+    content: '\201C';
+    font-size: 8rem;
+    color: var(--viva-gold);
+    opacity: 0.2;
+    position: absolute;
+    top: -2rem;
+    left: -1rem;
+    line-height: 1;
+    font-family: Georgia, serif;
+  }
+
+  /* ========== SLEIGH BALL SECTION ========== */
+  .sleigh-ball-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .sb-card {
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid rgba(172,137,47,0.2);
+  }
+
+  .sb-card__title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--viva-gold);
+    margin-bottom: 0.8em;
+  }
+
+  .sb-card__body {
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #ddd;
+  }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--viva-black);
+    position: relative;
+  }
+
+  .footer::before {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: var(--viva-gold);
+    margin: 0 auto 2rem;
+  }
+
+  .footer-text {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #555;
+  }
+
+  .footer-logo {
+    width: 80px;
+    margin: 2rem auto 0;
+    opacity: 0.3;
+  }
+
+  /* ========== SCROLL ANIMATIONS ========== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== NAV ========== */
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.5rem;
+    display: flex;
+    gap: 0.3rem;
+    flex-direction: column;
+    align-items: flex-end;
+    mix-blend-mode: difference;
+  }
+
+  .nav a {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--viva-white);
+    text-decoration: none;
+    padding: 0.3em 0.6em;
+    transition: color 0.3s;
+    opacity: 0.5;
+  }
+
+  .nav a:hover { opacity: 1; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .voice-table { grid-template-columns: 1fr; }
+    .hero-corner-tl { border-top-width: 100px; border-right-width: 100px; }
+    .hero-corner-br { border-bottom-width: 100px; border-left-width: 100px; }
+    .nav { display: none; }
+  }
+
+  /* ========== PRINT ========== */
+  @media print {
+    .nav, .hero-corner-tl, .hero-corner-br { display: none; }
+    .hero { min-height: auto; padding: 4rem 2rem; }
+    .section { padding: 2rem; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    body { background: white; color: black; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="nav">
+  <a href="#colors">Colors</a>
+  <a href="#typography">Type</a>
+  <a href="#logos">Logos</a>
+  <a href="#voice">Voice</a>
+  <a href="#phrases">Phrases</a>
+  <a href="#tone">Tone</a>
+  <a href="#dos-donts">Do / Don't</a>
+  <a href="#templates">Templates</a>
+  <a href="#sleigh-ball">Sleigh Ball</a>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-corner-tl"></div>
+  <div class="hero-corner-br"></div>
+  <div class="hero-content">
+    <svg class="hero-logo" viewBox="0 0 608.6 358.4" xmlns="http://www.w3.org/2000/svg">
+      <style>.st0{fill:#ac892f}.st1{fill:#c01823}</style>
+      <polyline class="st1" points="253.5 182.1 184.8 52 136.1 52 121.8 52 253.5 301.6 253.5 301.8"/>
+      <path class="st0" d="M176.7,75.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+      <path class="st0" d="M204.5,123.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+      <path class="st0" d="M232.3,171.6l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+      <path class="st0" d="M253.1,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+      <polyline class="st1" points="347.1 301.8 347.1 301.6 478.8 52 464.5 52 415.8 52 347.1 182.1"/>
+      <path class="st0" d="M423.6,74.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+      <path class="st0" d="M395.8,122.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+      <path class="st0" d="M368,170.5c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+      <rect class="st0" x="253.5" y="52" width="13.4" height="249.8"/>
+      <rect class="st0" x="280.3" y="52" width="13.4" height="249.8"/>
+      <rect class="st0" x="307" y="52" width="13.4" height="249.8"/>
+      <rect class="st0" x="333.7" y="52" width="13.4" height="249.8"/>
+      <polygon class="st1" points="489.2 301.8 426.1 301.8 394.5 241.7 426.3 182.5 489.2 301.8"/>
+      <path class="st0" d="M441.8,256.8l2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8Z"/>
+      <path class="st0" d="M372,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+    </svg>
+    <div class="hero-title" style="font-family: 'Barlow Condensed', 'Arial Black', sans-serif !important; font-weight: 900;">Brand Guidelines</div>
+    <div class="hero-subtitle" style="font-family: 'Barlow Condensed', 'Arial Black', sans-serif !important; font-weight: 900;">Viva Knievel</div>
+    <div class="hero-tagline" style="font-family: 'Barlow Condensed', 'Arial Black', sans-serif !important; font-weight: 900;">Not Your Stepdad's Cover Band</div>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<!-- ========== 01. BIO / OVERVIEW ========== -->
+<section class="section section--white" id="overview">
+  <span class="section-number">01</span>
+  <div class="reveal">
+    <div class="section-label">The Band</div>
+    <h2 class="section-heading">A Fearless American<br>Wrecking Ball</h2>
+    <div class="bio-quote" style="color: var(--viva-black);">
+      Viva Knievel is an 8-to-100 piece fearless American wrecking ball. The band boasts chaotic stage shows, an unnecessary amount of sunglasses, face-melting guitar solos and earth-rumbling renditions of all your favorite songs that other bands are too afraid to play.
+    </div>
+    <div class="section-body" style="margin-top: 2rem;">
+      <p>We take our audiences on a daredevil flight through the decades. We first concentrate on the songs that brought groove and swagger, Marshall's and Vistalites, big hair and bigger songs to the masses. Then, we show you what we're really made of.</p>
+      <p>Featuring a full horn-section, Viva Knievel gets down on it and delivers some of the best renditions of funk and soul your step-dad has ever heard. When you regain consciousness, we'll launch into modern mode and deliver all of your favorite contemporary hits with such a fervor and perfection, you'll swear you're dreaming.</p>
+      <p style="font-weight: bold; color: var(--viva-red);">Well, you're not. You're witnessing the spectacle that is: Viva Knievel. You're welcome.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TAGLINE BREAK ========== -->
+<section class="section--dark tagline-hero">
+  <span class="line1">Not Your</span>
+  <span class="line2">Stepdad's</span>
+  <span class="line3">Cover Band</span>
+</section>
+
+<div class="stripe-divider"></div>
+
+<!-- ========== 02. COLORS ========== -->
+<section class="section section--cream" id="colors">
+  <span class="section-number">02</span>
+  <div class="reveal">
+    <div class="section-label">Visual Identity</div>
+    <h2 class="section-heading">Color Palette</h2>
+    <div class="section-body">
+      <p>Two colors. No compromises. Viva Red and Viva Gold are always paired &mdash; they're the brand's DNA, drawn from Evel Knievel's actual jumpsuit and Americana iconography. Confirmed from SVG source files.</p>
+    </div>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="color-swatch__preview" style="background: #C01823;"><span class="star">&#9733;</span></div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Viva Red</div>
+          <div class="color-swatch__hex">#C01823</div>
+          <div class="color-swatch__rgb">RGB 192, 24, 35</div>
+          <div class="color-swatch__usage">Logo letterforms, corner triangles, accent bars, star bullets, CTAs. Red = structure and energy.</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview" style="background: #AC892F;"><span class="star">&#9733;</span></div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Viva Gold</div>
+          <div class="color-swatch__hex">#AC892F</div>
+          <div class="color-swatch__rgb">RGB 172, 137, 47</div>
+          <div class="color-swatch__usage">Stars, stripes, section headers, footer accents. Gold = prestige and detail.</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview" style="background: #FFFFFF; border: 1px solid #eee;"><span class="star" style="color: rgba(0,0,0,0.08);">&#9733;</span></div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">White</div>
+          <div class="color-swatch__hex">#FFFFFF</div>
+          <div class="color-swatch__rgb">RGB 255, 255, 255</div>
+          <div class="color-swatch__usage">Print backgrounds, text on dark surfaces, logo script.</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview" style="background: #0A0A0A;"><span class="star" style="color: rgba(255,255,255,0.1);">&#9733;</span></div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Black</div>
+          <div class="color-swatch__hex">#000000</div>
+          <div class="color-swatch__rgb">RGB 0, 0, 0</div>
+          <div class="color-swatch__usage">Body text, digital backgrounds, logo outline. Digital/stage default.</div>
+        </div>
+      </div>
+    </div>
+    <div class="section-body" style="margin-top: 3rem;">
+      <p><strong style="color: var(--viva-red);">Rules:</strong> White backgrounds for print. Black backgrounds for digital/stage. Red + Gold always appear together. Never pastel. Never muted. This brand is LOUD.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 03. TYPOGRAPHY ========== -->
+<section class="section section--dark" id="typography">
+  <span class="section-number">03</span>
+  <div class="reveal">
+    <div class="section-label">Typography</div>
+    <h2 class="section-heading" style="font-weight: 900;">Akzidenz Grotesk Pro Extra Bold Condensed</h2>
+    <div class="section-body">
+      <p>Logo elements are custom lettering &mdash; always use source files, never recreate. Everything else uses <strong>Berthold Akzidenz Grotesk Pro Extra Bold Condensed</strong>, the same Bauhaus-lineage typeface that has been a foundation of bold graphic design since the 1890s &mdash; in its heaviest, tightest cut. Fallback: Arial Black, Helvetica Neue Bold.</p>
+    </div>
+    <div class="type-specimen">
+      <div class="type-specimen__row">
+        <div class="type-specimen__label">Display</div>
+        <div class="type-specimen__sample--display">Viva Knievel</div>
+      </div>
+      <div class="type-specimen__row">
+        <div class="type-specimen__label">Headlines</div>
+        <div class="type-specimen__sample--heading">A Cover Band That Defies Gravity</div>
+      </div>
+      <div class="type-specimen__row">
+        <div class="type-specimen__label">Body (Bold)</div>
+        <div class="type-specimen__sample--body">CHAOTIC STAGE SHOWS, FACE-MELTING GUITAR SOLOS AND EARTH-RUMBLING RENDITIONS</div>
+      </div>
+      <div class="type-specimen__row">
+        <div class="type-specimen__label">Body (Serif)</div>
+        <div class="type-specimen__sample--serif">Featuring a full horn-section, Viva Knievel gets down on it and delivers some of the best renditions of funk and soul your step-dad has ever heard.</div>
+      </div>
+    </div>
+    <div class="section-body" style="margin-top: 3rem;">
+      <p><strong style="color: var(--viva-gold);">Usage:</strong> ALL CAPS for headlines, section headers, and emphasis. Mixed case acceptable for longer body text. Wide letter-spacing on labels. Tight line-height on display type.</p>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<!-- ========== 04. LOGOS ========== -->
+<section class="section section--white" id="logos">
+  <span class="section-number">04</span>
+  <div class="reveal">
+    <div class="section-label">Logo System</div>
+    <h2 class="section-heading">The Mark</h2>
+    <div class="section-body">
+      <p>Two lockups: the full oval badge for hero placement, and the standalone VK monogram for compact use. Both are custom lettering &mdash; never attempt to recreate them. Always use the source files.</p>
+    </div>
+
+    <h3 style="font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; color: var(--viva-gold); margin-top: 2rem; margin-bottom: 1rem; font-size: 1.4rem; font-weight: 900;">Full Oval Lockup</h3>
+    <div class="logo-grid">
+      <div class="logo-card">
+        <img src="viva-knievel-full-logo.png" alt="Viva Knievel Full Logo — Light Background" style="max-width: 90%; height: auto; padding: 2rem;">
+        <div class="logo-card__label">Full Oval Lockup &mdash; Light Background</div>
+      </div>
+      <div class="logo-card logo-card--dark">
+        <img src="viva-knievel-full-logo.png" alt="Viva Knievel Full Logo — Dark Background" style="max-width: 90%; height: auto; padding: 2rem;">
+        <div class="logo-card__label">Full Oval Lockup &mdash; Dark Background</div>
+      </div>
+    </div>
+
+    <h3 style="font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; color: var(--viva-gold); margin-top: 2.5rem; margin-bottom: 1rem; font-size: 1.4rem; font-weight: 900;">VK Monogram</h3>
+    <div class="logo-grid">
+      <div class="logo-card">
+        <svg viewBox="0 0 608.6 358.4" xmlns="http://www.w3.org/2000/svg">
+          <style>.l0{fill:#ac892f}.l1{fill:#c01823}</style>
+          <polyline class="l1" points="253.5 182.1 184.8 52 136.1 52 121.8 52 253.5 301.6 253.5 301.8"/>
+          <path class="l0" d="M176.7,75.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+          <path class="l0" d="M204.5,123.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+          <path class="l0" d="M232.3,171.6l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+          <path class="l0" d="M253.1,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+          <polyline class="l1" points="347.1 301.8 347.1 301.6 478.8 52 464.5 52 415.8 52 347.1 182.1"/>
+          <path class="l0" d="M423.6,74.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+          <path class="l0" d="M395.8,122.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+          <path class="l0" d="M368,170.5c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+          <rect class="l0" x="253.5" y="52" width="13.4" height="249.8"/>
+          <rect class="l0" x="280.3" y="52" width="13.4" height="249.8"/>
+          <rect class="l0" x="307" y="52" width="13.4" height="249.8"/>
+          <rect class="l0" x="333.7" y="52" width="13.4" height="249.8"/>
+          <polygon class="l1" points="489.2 301.8 426.1 301.8 394.5 241.7 426.3 182.5 489.2 301.8"/>
+          <path class="l0" d="M441.8,256.8l2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8Z"/>
+          <path class="l0" d="M372,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+        </svg>
+        <div class="logo-card__label">VK Monogram &mdash; Light Background</div>
+      </div>
+      <div class="logo-card logo-card--dark">
+        <svg viewBox="0 0 608.6 358.4" xmlns="http://www.w3.org/2000/svg">
+          <style>.d0{fill:#ac892f}.d1{fill:#c01823}</style>
+          <polyline class="d1" points="253.5 182.1 184.8 52 136.1 52 121.8 52 253.5 301.6 253.5 301.8"/>
+          <path class="d0" d="M176.7,75.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+          <path class="d0" d="M204.5,123.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+          <path class="d0" d="M232.3,171.6l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+          <path class="d0" d="M253.1,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+          <polyline class="d1" points="347.1 301.8 347.1 301.6 478.8 52 464.5 52 415.8 52 347.1 182.1"/>
+          <path class="d0" d="M423.6,74.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+          <path class="d0" d="M395.8,122.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+          <path class="d0" d="M368,170.5c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+          <rect class="d0" x="253.5" y="52" width="13.4" height="249.8"/>
+          <rect class="d0" x="280.3" y="52" width="13.4" height="249.8"/>
+          <rect class="d0" x="307" y="52" width="13.4" height="249.8"/>
+          <rect class="d0" x="333.7" y="52" width="13.4" height="249.8"/>
+          <polygon class="d1" points="489.2 301.8 426.1 301.8 394.5 241.7 426.3 182.5 489.2 301.8"/>
+          <path class="d0" d="M441.8,256.8l2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8Z"/>
+          <path class="d0" d="M372,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+        </svg>
+        <div class="logo-card__label">VK Monogram &mdash; Dark Background</div>
+      </div>
+    </div>
+    <div class="section-body" style="margin-top: 2rem;">
+      <p><strong style="color: var(--viva-red);">Available formats:</strong> AI, PNG, SVG, PDF. Full oval lockup for hero use. VK monogram for footers, merch, and compact placement. Sleigh Ball Brand Kit AI file for event-specific assets.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 05. VOICE ========== -->
+<section class="section section--dark" id="voice">
+  <span class="section-number">05</span>
+  <div class="reveal">
+    <div class="section-label">Brand Voice</div>
+    <h2 class="section-heading">The Jester &times;<br>The Outlaw</h2>
+    <div class="section-body">
+      <p>The voice is a <strong style="color: var(--viva-gold);">drunk best man giving a toast</strong> &mdash; confident, funny, slightly unhinged, but everyone's having a great time. It's the friend who exaggerates everything but you love them for it.</p>
+      <p>Entertainment through rebellion. The band breaks rules but the goal is always fun, never aggression.</p>
+    </div>
+
+    <h3 style="font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; color: var(--viva-gold); margin-top: 3rem; margin-bottom: 0.5rem; font-size: 1.2rem; font-weight: 900;">We Are / We Are Not</h3>
+    <div class="voice-table">
+      <div class="voice-table__header voice-table__header--yes">&#9733; We Are</div>
+      <div class="voice-table__header voice-table__header--no">&#10006; We Are Not</div>
+      <div class="voice-table__cell voice-table__cell--yes">Loud, bold, ALL CAPS energy</div>
+      <div class="voice-table__cell voice-table__cell--no">Quiet, understated, subtle</div>
+      <div class="voice-table__cell voice-table__cell--yes">Self-deprecating and self-aware</div>
+      <div class="voice-table__cell voice-table__cell--no">Earnest or self-important</div>
+      <div class="voice-table__cell voice-table__cell--yes">Conversational and direct</div>
+      <div class="voice-table__cell voice-table__cell--no">Formal or corporate</div>
+      <div class="voice-table__cell voice-table__cell--yes">Absurdly confident</div>
+      <div class="voice-table__cell voice-table__cell--no">Actually arrogant</div>
+      <div class="voice-table__cell voice-table__cell--yes">Funny first, informative second</div>
+      <div class="voice-table__cell voice-table__cell--no">Dry, factual, press-release style</div>
+      <div class="voice-table__cell voice-table__cell--yes">Inclusive and welcoming</div>
+      <div class="voice-table__cell voice-table__cell--no">Exclusive, gatekeeping, or elitist</div>
+      <div class="voice-table__cell voice-table__cell--yes">Rock &amp; roll with a wink</div>
+      <div class="voice-table__cell voice-table__cell--no">Punk with a chip on the shoulder</div>
+      <div class="voice-table__cell voice-table__cell--yes">Playfully defiant</div>
+      <div class="voice-table__cell voice-table__cell--no">Genuinely confrontational</div>
+      <div class="voice-table__cell voice-table__cell--yes">Over-the-top on purpose</div>
+      <div class="voice-table__cell voice-table__cell--no">Accidentally try-hard</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 06. VOICE PRINCIPLES ========== -->
+<section class="section section--red">
+  <span class="section-number">06</span>
+  <div class="reveal">
+    <div class="section-label">Voice Principles</div>
+    <h2 class="section-heading">Five Rules</h2>
+    <div class="principles-grid">
+      <div class="principle-card" style="background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.15);">
+        <div class="principle-card__number" style="color: var(--viva-gold);">01</div>
+        <div class="principle-card__title" style="color: var(--viva-white);">Lead With the Joke</div>
+        <div class="principle-card__body" style="color: rgba(255,255,255,0.8);">Every piece of copy should make someone smile before it informs them.</div>
+      </div>
+      <div class="principle-card" style="background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.15);">
+        <div class="principle-card__number" style="color: var(--viva-gold);">02</div>
+        <div class="principle-card__title" style="color: var(--viva-white);">Exaggerate Fearlessly</div>
+        <div class="principle-card__body" style="color: rgba(255,255,255,0.8);">If it can be described as "earth-rumbling" or "face-melting," it should be.</div>
+      </div>
+      <div class="principle-card" style="background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.15);">
+        <div class="principle-card__number" style="color: var(--viva-gold);">03</div>
+        <div class="principle-card__title" style="color: var(--viva-white);">Break the Fourth Wall</div>
+        <div class="principle-card__body" style="color: rgba(255,255,255,0.8);">Acknowledge the absurdity. "We're a cover band, but we're YOUR cover band."</div>
+      </div>
+      <div class="principle-card" style="background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.15);">
+        <div class="principle-card__number" style="color: var(--viva-gold);">04</div>
+        <div class="principle-card__title" style="color: var(--viva-white);">Self-Deprecation = Power</div>
+        <div class="principle-card__body" style="color: rgba(255,255,255,0.8);">Calling yourself out before anyone else can is confidence, not weakness.</div>
+      </div>
+      <div class="principle-card" style="background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.15);">
+        <div class="principle-card__number" style="color: var(--viva-gold);">05</div>
+        <div class="principle-card__title" style="color: var(--viva-white);">Keep It Short &amp; Punchy</div>
+        <div class="principle-card__body" style="color: rgba(255,255,255,0.8);">The voice works best in bursts &mdash; taglines, one-liners, and short paragraphs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<!-- ========== 07. PHRASES ========== -->
+<section class="section section--dark" id="phrases">
+  <span class="section-number">07</span>
+  <div class="reveal">
+    <div class="section-label">Phrase Bank</div>
+    <h2 class="section-heading">The Viva Knievel<br>Vocabulary</h2>
+    <div class="phrase-bank">
+      <span class="phrase-tag">"Of Course You Want to See Us"</span>
+      <span class="phrase-tag--red phrase-tag">"Just You Watch"</span>
+      <span class="phrase-tag">"How Neat Is That?"</span>
+      <span class="phrase-tag--red phrase-tag">"You're Welcome."</span>
+      <span class="phrase-tag">"Fearless American Wrecking Ball"</span>
+      <span class="phrase-tag--red phrase-tag">"Feats That Seem Impossible"</span>
+      <span class="phrase-tag">"Face-Melting Guitar Solos"</span>
+      <span class="phrase-tag--red phrase-tag">"Earth-Rumbling Renditions"</span>
+      <span class="phrase-tag">"Unnecessary Amount of Sunglasses"</span>
+      <span class="phrase-tag--red phrase-tag">"Songs Other Bands Are Too Afraid to Play"</span>
+      <span class="phrase-tag">"The Spectacle That Is: Viva Knievel"</span>
+      <span class="phrase-tag--red phrase-tag">"When You Regain Consciousness"</span>
+      <span class="phrase-tag">"Daredevil Flight Through the Decades"</span>
+      <span class="phrase-tag--red phrase-tag">"Marshall's and Vistalites"</span>
+    </div>
+    <div class="section-body" style="margin-top: 3rem;">
+      <p><strong style="color: var(--viva-gold);">Construction patterns:</strong> Hyperbolic scale ("8-to-100 piece"). Challenge framing ("OF COURSE you want to..."). Anticlimax humor (build up &rarr; self-deprecating punchline). ALL CAPS for emphasis, never for entire paragraphs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 08. TONE MATRIX ========== -->
+<section class="section section--cream" id="tone">
+  <span class="section-number">08</span>
+  <div class="reveal">
+    <div class="section-label">Tone by Context</div>
+    <h2 class="section-heading">Dial It Up,<br>Never Down</h2>
+    <div class="tone-matrix">
+      <table>
+        <thead>
+          <tr>
+            <th>Context</th>
+            <th>Tone</th>
+            <th>Energy</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Social Media</td>
+            <td>Brash, casual, ALL CAPS moments</td>
+            <td><span class="energy-bar" style="width: 100%;"></span></td>
+            <td>"OF COURSE YOU WANT TO SEE US"</td>
+          </tr>
+          <tr>
+            <td>Event Announcements</td>
+            <td>Excited, slightly unhinged</td>
+            <td><span class="energy-bar" style="width: 85%;"></span></td>
+            <td>"JUST YOU WATCH"</td>
+          </tr>
+          <tr>
+            <td>Merch</td>
+            <td>Self-aware, tongue-in-cheek</td>
+            <td><span class="energy-bar" style="width: 70%;"></span></td>
+            <td>"HOW NEAT IS THAT?"</td>
+          </tr>
+          <tr>
+            <td>Newsletters</td>
+            <td>Warm, conversational, honest</td>
+            <td><span class="energy-bar" style="width: 60%;"></span></td>
+            <td>"...probably only twice a year, but they'll be really good."</td>
+          </tr>
+          <tr>
+            <td>Sleigh Ball</td>
+            <td>Holiday spectacle meets rock energy</td>
+            <td><span class="energy-bar" style="width: 85%;"></span></td>
+            <td>Festive + rebellious mashup</td>
+          </tr>
+          <tr>
+            <td>Booking / Press</td>
+            <td>Professional but still loose</td>
+            <td><span class="energy-bar" style="width: 45%;"></span></td>
+            <td>Credentials + colorful language</td>
+          </tr>
+          <tr>
+            <td>Contact</td>
+            <td>Friendly, helpful, self-deprecating</td>
+            <td><span class="energy-bar" style="width: 40%;"></span></td>
+            <td>"We probably can't, but we encourage trying."</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 09. DO / DON'T ========== -->
+<section class="section section--dark" id="dos-donts">
+  <span class="section-number">09</span>
+  <div class="reveal">
+    <div class="section-label">Writing Rules</div>
+    <h2 class="section-heading">Do This.<br>Not That.</h2>
+    <div class="dos-donts">
+      <div class="dos-column">
+        <h3>Do</h3>
+        <ul class="star-list">
+          <li>Use ALL CAPS for emphasis on key phrases</li>
+          <li>Write like you're talking to a friend at a bar</li>
+          <li>Exaggerate with confidence</li>
+          <li>Make fun of yourselves before anyone else can</li>
+          <li>Keep paragraphs to 1&ndash;3 sentences max</li>
+          <li>Use the word "fearless" liberally</li>
+          <li>Address the audience directly ("you," "your")</li>
+          <li>End with a confident, slightly cocky CTA</li>
+        </ul>
+      </div>
+      <div class="donts-column">
+        <h3>Don't</h3>
+        <ul class="star-list">
+          <li>Write press-release language ("We are pleased to announce...")</li>
+          <li>Use corporate buzzwords ("synergy," "leverage")</li>
+          <li>Be mean-spirited or exclusionary</li>
+          <li>Take yourself too seriously for more than one sentence</li>
+          <li>Use passive voice</li>
+          <li>Write long-form essays</li>
+          <li>Apologize for being a cover band &mdash; own it and flip it</li>
+          <li>Use stock photography or generic design assets</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<!-- ========== 10. COPY TEMPLATES ========== -->
+<section class="section section--dark" id="templates">
+  <span class="section-number">10</span>
+  <div class="reveal">
+    <div class="section-label">Copy Templates</div>
+    <h2 class="section-heading">Steal These</h2>
+    <div class="template-card">
+      <div class="template-card__title">Show Announcement</div>
+      <div class="template-card__example"><span class="placeholder">[VENUE]</span>. <span class="placeholder">[DATE]</span>. <span class="placeholder">[TIME]</span>.<br>We're bringing the wrecking ball to <span class="placeholder">[city]</span>. OF COURSE YOU WANT TO BE THERE.<br>Tickets: <span class="placeholder">[link]</span></div>
+    </div>
+    <div class="template-card">
+      <div class="template-card__title">Merch Drop</div>
+      <div class="template-card__example">New merch just dropped. You can now own <span class="placeholder">[ITEM]</span> with our name on it. HOW NEAT IS THAT?</div>
+    </div>
+    <div class="template-card">
+      <div class="template-card__title">Social Post Formula</div>
+      <div class="template-card__example"><span class="placeholder">[Bold statement]</span>. <span class="placeholder">[Self-deprecating follow-up]</span>. <span class="placeholder">[CTA]</span>.<br><em style="color: #888; font-size: 0.85em;">"We just played the best show of our lives. Okay maybe top five. JUST YOU WATCH what's next."</em></div>
+    </div>
+    <div class="template-card">
+      <div class="template-card__title">Sleigh Ball Announcement</div>
+      <div class="template-card__example">SLEIGH BALL <span class="placeholder">[YEAR]</span> IS HAPPENING.<br><span class="placeholder">[Date]</span>. First Avenue.<br>Get your tickets before they're gone and you're stuck explaining to everyone why you missed it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 11. SLEIGH BALL ========== -->
+<section class="section section--gold" id="sleigh-ball">
+  <span class="section-number">11</span>
+  <div class="reveal">
+    <div class="section-label">Sub-Brand</div>
+    <h2 class="section-heading">Sleigh Ball</h2>
+    <div class="section-body">
+      <p>Annual holiday concert at <strong>First Avenue</strong>, Minneapolis. Same irreverent voice, layered with holiday spectacle. Think: "Die Hard is a Christmas movie" energy &mdash; rock &amp; roll IS the holiday spirit.</p>
+    </div>
+    <div class="sleigh-ball-grid">
+      <div class="sb-card">
+        <div class="sb-card__title">Production</div>
+        <div class="sb-card__body">LED "Neon" Viva Knievel logo in CNC-routed plexiglass. Custom horn/drum/key risers spanning 27'. DMX-controlled LED light tubes. Arena-level thinking in a club-level venue.</div>
+      </div>
+      <div class="sb-card">
+        <div class="sb-card__title">Visual Shift</div>
+        <div class="sb-card__body">Adds festive reds, golds, and illustrated holiday elements to the core palette. Sleigh Ball logo features red flame + white star iconography.</div>
+      </div>
+      <div class="sb-card">
+        <div class="sb-card__title">Voice Shift</div>
+        <div class="sb-card__body">Holiday absurdity delivered with the band's signature swagger. Internal docs use "JOE BAGADONUTS" as placeholder names. The humor never stops.</div>
+      </div>
+      <div class="sb-card">
+        <div class="sb-card__title">Scale</div>
+        <div class="sb-card__body">18 performers. 32-channel input list. Guest vocalists. Professional photography by Michael Doucot. This is not a cover band gig. This is a production.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<!-- ========== CLOSER ========== -->
+<section class="section--dark tagline-hero" style="padding-bottom: 2rem;">
+  <span style="display: block; color: var(--viva-gold); font-size: clamp(1.4rem, 3.7vw, 2.7rem); letter-spacing: 0.02em; margin-bottom: 0.15em;">You're Witnessing the Spectacle That Is:</span>
+  <span style="display: block; color: var(--viva-white); letter-spacing: 0.02em;">Viva Knievel</span>
+  <span style="display: block; color: var(--viva-red); font-size: clamp(1.4rem, 3.7vw, 2.7rem); letter-spacing: 0.02em; margin-top: 0.25em;">You're Welcome.</span>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="footer-text">vivaknievelband.com &nbsp;&bull;&nbsp; vivaknievelband@gmail.com</div>
+  <div class="footer-text" style="margin-top: 0.5em; color: #333;">Brand Guidelines &mdash; 2026</div>
+  <div class="footer-logo">
+    <svg viewBox="0 0 608.6 358.4" xmlns="http://www.w3.org/2000/svg">
+      <style>.f0{fill:#ac892f}.f1{fill:#c01823}</style>
+      <polyline class="f1" points="253.5 182.1 184.8 52 136.1 52 121.8 52 253.5 301.6 253.5 301.8"/>
+      <path class="f0" d="M176.7,75.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+      <path class="f0" d="M204.5,123.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+      <rect class="f0" x="253.5" y="52" width="13.4" height="249.8"/>
+      <rect class="f0" x="280.3" y="52" width="13.4" height="249.8"/>
+      <rect class="f0" x="307" y="52" width="13.4" height="249.8"/>
+      <rect class="f0" x="333.7" y="52" width="13.4" height="249.8"/>
+      <polyline class="f1" points="347.1 301.8 347.1 301.6 478.8 52 464.5 52 415.8 52 347.1 182.1"/>
+      <path class="f0" d="M423.6,74.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+      <path class="f0" d="M395.8,122.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+      <polygon class="f1" points="489.2 301.8 426.1 301.8 394.5 241.7 426.3 182.5 489.2 301.8"/>
+      <path class="f0" d="M441.8,256.8l2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8Z"/>
+    </svg>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal animation
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
