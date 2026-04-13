@@ -867,6 +867,12 @@
       font-size: clamp(14px, 1.8vw, 22px);
       letter-spacing: 0.1em;
       z-index: 10;
+      background: linear-gradient(135deg, var(--red), var(--magenta), var(--purple), var(--red));
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradient-text-shift 8s ease-in-out infinite;
     }
 
     .axis-pole::after {
@@ -876,17 +882,16 @@
       background: linear-gradient(90deg, rgba(255,255,255,0.15), transparent);
     }
 
-    .axis-pole--moments { top: 50%; right: 105%; transform: translateY(-50%); color: var(--text-secondary); }
-    .axis-pole--moments::after {
+    .axis-pole--moments { top: 50%; right: 105%; transform: translateY(-50%); }    .axis-pole--moments::after {
       top: 50%; left: 100%; transform: translateY(-50%); margin-left: 10px; width: 8vw; height: 1px;
       background: linear-gradient(90deg, rgba(255,255,255,0.12), transparent);
     }
-    .axis-pole--future { top: 50%; left: 105%; transform: translateY(-50%); color: var(--text-primary); }
+    .axis-pole--future { top: 50%; left: 105%; transform: translateY(-50%); }
     .axis-pole--future::after {
       top: 50%; right: 100%; transform: translateY(-50%); margin-right: 10px; width: 8vw; height: 1px;
       background: linear-gradient(270deg, rgba(255,255,255,0.12), transparent);
     }
-    .axis-pole--heritage { top: 105%; left: 50%; transform: translateX(-50%); color: var(--text-muted); }
+    .axis-pole--heritage { top: 105%; left: 50%; transform: translateX(-50%); }
     .axis-pole--heritage::after {
       bottom: 100%; left: 50%; transform: translateX(-50%); width: 1px; height: 8vh;
       background: linear-gradient(0deg, rgba(255,255,255,0.1), transparent);
