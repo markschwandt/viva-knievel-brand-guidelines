@@ -339,7 +339,8 @@
       justify-content: center;
       position: relative;
       overflow: hidden;
-      padding: 80px 80px 80px 220px;
+      padding: 80px;
+      justify-content: center;
     }
 
     .scene-01 .scene-bg {
@@ -930,9 +931,21 @@
       background-position: 80% 20%;
     }
 
-    /* Video in flow, not floating */
-    .aoty-mosaic-float {
-      display: none;
+    .aoty-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+      max-width: 1200px;
+    }
+
+    .aoty-copy {
+      max-width: none;
+    }
+
+    .aoty-video-col {
+      position: sticky;
+      top: 120px;
     }
 
     .aoty-video-wrapper {
@@ -1182,7 +1195,7 @@
     ============================================================ */
     @media (max-width: 1024px) {
       .scene { padding: 60px 40px 60px 80px; }
-      .case-studies, .goals-grid, .timeline, .ownership-grid { grid-template-columns: 1fr; }
+      .case-studies, .goals-grid, .timeline, .ownership-grid, .aoty-layout { grid-template-columns: 1fr; }
       .timeline::before { display: none; }
       .tiers-grid { grid-template-columns: repeat(3, 1fr); }
     }
@@ -1262,12 +1275,9 @@
   ============================================================ -->
   <section class="scene scene-01" id="hero">
     <div class="scene-bg"></div>
-    <div class="floating-orb hero-orb">
-      <img src="assets/orb-purple.png" alt="">
-    </div>
     <div class="scene-content" style="text-align: center;">
       <div class="hero-title reveal">
-        <span>EV</span><span class="hero-100"><img src="assets/orb-purple.png" alt="" class="hero-orb-dot">100</span>
+        <span>EV</span><span>100</span>
       </div>
       <div class="hero-subtitle reveal reveal-delay-2">The Centennial Program</div>
     </div>
@@ -1483,16 +1493,9 @@
   <section class="scene scene-06" id="artist-of-the-year" style="padding-top: 120px; padding-bottom: 120px;">
     <div class="scene-bg"></div>
 
-    <!-- Artist Mosaic Video — positioned right side -->
-    <div class="aoty-mosaic-float">
-      <div class="aoty-video-wrapper">
-        <video class="aoty-video" autoplay muted loop playsinline>
-          <source src="assets/artist-mosaic.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-
-    <div class="scene-content">
+    <div class="scene-content aoty-layout">
+      <!-- LEFT COLUMN: Copy -->
+      <div class="aoty-copy">
       <p class="label reveal">What EV100 Looks Like</p>
       <h2 class="headline reveal reveal-delay-1" style="margin-top: 16px;">ARTIST OF THE YEAR</h2>
       <p class="subheadline reveal reveal-delay-1" style="margin-top: 8px; color: var(--cyan);">A GLOBAL COMPETITION</p>
@@ -1567,12 +1570,15 @@
       <p class="reveal reveal-delay-5" style="margin-top: 40px; font-size: 20px; font-style: italic; color: var(--text-primary); font-family: var(--font-body);">
         That's one moment. EV100 is a year of them.
       </p>
+      </div>
 
-      <!-- Artist Mosaic Video — in flow -->
-      <div class="aoty-video-wrapper reveal reveal-delay-5">
-        <video class="aoty-video" autoplay muted loop playsinline>
-          <source src="assets/artist-mosaic.mp4" type="video/mp4">
-        </video>
+      <!-- RIGHT COLUMN: Video -->
+      <div class="aoty-video-col">
+        <div class="aoty-video-wrapper">
+          <video class="aoty-video" autoplay muted loop playsinline>
+            <source src="assets/artist-mosaic.mp4" type="video/mp4">
+          </video>
+        </div>
       </div>
     </div>
   </section>
