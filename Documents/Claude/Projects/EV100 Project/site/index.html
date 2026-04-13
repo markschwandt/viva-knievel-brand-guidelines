@@ -837,6 +837,50 @@
       border-color: rgba(237, 28, 36, 0.15);
     }
 
+    /* ============================================================
+       FOOTER BRANDING
+    ============================================================ */
+    .site-footer {
+      position: fixed;
+      bottom: 24px;
+      right: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 1000;
+    }
+    .footer-text {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .scene { padding: 60px 60px 60px 80px; }
+      .case-studies { grid-template-columns: 1fr; }
+      .goals-grid { grid-template-columns: 1fr; }
+      .word-clouds { grid-template-columns: 1fr; }
+      .word-cloud-gap { transform: rotate(90deg); }
+      .timeline { grid-template-columns: 1fr; }
+      .timeline::before { display: none; }
+      .tiers-grid { grid-template-columns: repeat(3, 1fr); }
+      .aoty-pipeline { justify-content: center; }
+      .ownership-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .side-nav { display: none; }
+      .scene { padding: 48px 24px; }
+      .tiers-grid { grid-template-columns: 1fr 1fr; }
+      .pipeline-arrow { display: none; }
+      .aoty-pipeline { flex-direction: column; align-items: stretch; }
+      .pipeline-step { justify-content: center; }
+    }
+
   </style>
 </head>
 <body>
@@ -1228,6 +1272,14 @@
 </div>
     </div>
   </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <img src="assets/ev-logo-white.svg" alt="Electro-Voice" style="height: 18px; opacity: 0.4;">
+    <span class="footer-text">EV100 Centennial Program — Confidential</span>
+  </footer>
 
   <!-- ============================================================
        JAVASCRIPT
