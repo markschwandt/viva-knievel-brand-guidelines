@@ -361,11 +361,14 @@
     }
 
     .hero-orb {
-      width: clamp(200px, 30vw, 500px);
-      right: 5%;
-      top: 10%;
-      opacity: 0.5;
-      animation: float-slow 10s ease-in-out infinite;
+      width: clamp(30px, 4vw, 55px);
+      left: 50%;
+      top: 50%;
+      margin-left: clamp(-30px, -1.5vw, -10px);
+      margin-top: clamp(-90px, -9vw, -55px);
+      opacity: 0.7;
+      animation: float-slow 6s ease-in-out infinite;
+      z-index: 4;
     }
 
     .hero-title {
@@ -1285,9 +1288,6 @@
   ============================================================ -->
   <section class="scene scene-02" id="opportunity">
     <div class="scene-bg"></div>
-    <div class="floating-ring" style="width: clamp(100px, 15vw, 220px); right: 8%; bottom: 15%; opacity: 0.35; animation: float-drift 12s ease-in-out infinite;">
-      <img src="assets/ring-red.png" alt="">
-    </div>
     <div class="scene-content">
       <p class="label reveal">The Opportunity</p>
       <h2 class="headline reveal reveal-delay-1" style="margin-top: 16px;">THIS ISN'T A BIRTHDAY.<br>IT'S AN OPPORTUNITY.</h2>
