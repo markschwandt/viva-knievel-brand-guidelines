@@ -338,12 +338,18 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      overflow: visible;
+      overflow: hidden;
       padding: 80px 60px 80px 100px;
     }
 
     .scene-01 .scene-bg {
       opacity: 0.85;
+    }
+
+    /* Allow orb to overflow above the text without clipping */
+    .scene-01 .scene-content {
+      overflow: visible;
+      z-index: 2;
     }
 
     /* Hide the old floating orb element */
@@ -370,8 +376,7 @@
       z-index: 5;
     }
 
-    /* Overflow visible chain so orb is not clipped */
-    .scene-01 .scene-content { overflow: visible; }
+    /* hero-title overflow visible for orb */
     .hero-title { overflow: visible; }
 
     .hero-title {
