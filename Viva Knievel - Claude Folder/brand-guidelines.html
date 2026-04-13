@@ -838,11 +838,39 @@
 
   /* ========== PRINT ========== */
   @media print {
-    .nav, .hero-corner-tl, .hero-corner-br { display: none; }
-    .hero { min-height: auto; padding: 4rem 2rem; }
-    .section { padding: 2rem; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+    .nav { display: none; }
+    .hero { min-height: auto; padding: 4rem 2rem; break-after: page; }
+    .hero-corner-tl, .hero-corner-br { display: none; }
+    .section { padding: 2.5rem 2rem; }
     .reveal { opacity: 1 !important; transform: none !important; }
-    body { background: white; color: black; }
+    .hero-logo { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .hero-title, .hero-subtitle, .hero-tagline { animation: none !important; opacity: 1 !important; transform: none !important; }
+    body { background: var(--viva-black) !important; color: var(--viva-white) !important; }
+    .section--dark { background: var(--viva-black) !important; color: var(--viva-white) !important; }
+    .section--white, .section--cream { background: var(--viva-cream) !important; color: var(--viva-black) !important; }
+    .section--red { background: var(--viva-red) !important; color: var(--viva-white) !important; }
+    .section--gold { background: var(--viva-gold) !important; color: var(--viva-black) !important; }
+    .hero { background: radial-gradient(ellipse at center, #1a0a0a, var(--viva-black)) !important; }
+    .tagline-hero { background: var(--viva-black) !important; padding: 3rem 2rem !important; font-size: clamp(2rem, 6vw, 4rem) !important; }
+    .stripe-divider { height: 40px !important; }
+    .section-number { font-size: 6rem !important; }
+    .section-heading { font-size: 2.5rem !important; }
+    .color-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 1rem !important; }
+    .color-swatch__preview { height: 100px !important; }
+    .logo-grid { gap: 1.5rem !important; }
+    .logo-card { min-height: 200px !important; padding: 1.5rem !important; }
+    .principles-grid { gap: 1rem !important; }
+    .principle-card { padding: 1.2rem !important; }
+    .bio-quote { font-size: 1.1rem !important; padding: 1rem 0 !important; }
+    .bio-quote::before { font-size: 4rem !important; top: -1rem !important; }
+    .dos-donts { gap: 1.5rem !important; }
+    .template-card { padding: 1.2rem !important; margin-bottom: 1rem !important; }
+    .sleigh-ball-grid { gap: 1rem !important; }
+    .sb-card { padding: 1.2rem !important; }
+    .footer { padding: 2rem !important; }
+    .footer-logo { width: 50px !important; margin-top: 1rem !important; }
+    @page { margin: 0; size: A4 portrait; }
   }
 </style>
 </head>
@@ -887,7 +915,7 @@
     </svg>
     <div class="hero-title" style="font-family: 'Barlow Condensed', 'Arial Black', sans-serif !important; font-weight: 900;">Brand Guidelines</div>
     <div class="hero-subtitle" style="font-family: 'Barlow Condensed', 'Arial Black', sans-serif !important; font-weight: 900;">Viva Knievel</div>
-    <div class="hero-tagline" style="font-family: 'Barlow Condensed', 'Arial Black', sans-serif !important; font-weight: 900;">Not Your Stepdad's Cover Band</div>
+
   </div>
 </section>
 

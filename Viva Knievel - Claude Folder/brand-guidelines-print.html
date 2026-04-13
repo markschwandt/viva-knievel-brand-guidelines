@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Viva Knievel — Brand Guidelines</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page { margin: 0; size: 210mm 297mm; }
+
+  :root {
+    --viva-red: #C01823;
+    --viva-red-dark: #8a1019;
+    --viva-gold: #AC892F;
+    --viva-gold-light: #c9a84a;
+    --viva-gold-pale: #e8d9a8;
+    --viva-black: #0a0a0a;
+    --viva-white: #ffffff;
+    --viva-cream: #f5f0e6;
+    --font-display: 'Barlow Condensed', 'Arial Black', 'Helvetica Neue', sans-serif;
+    --font-body: 'Arial Black', 'Helvetica Neue Bold', sans-serif;
+  }
+
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  body {
+    background: #fff;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ========== PAGE SYSTEM ========== */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* ========== STRIPE DIVIDER ========== */
+  .stripe-bar {
+    height: 22px;
+    flex-shrink: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--viva-red),
+      var(--viva-red) 8px,
+      var(--viva-gold) 8px,
+      var(--viva-gold) 16px,
+      var(--viva-red) 16px,
+      var(--viva-red) 24px,
+      var(--viva-black) 24px,
+      var(--viva-black) 32px
+    );
+    position: relative;
+  }
+  .stripe-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.3));
+  }
+
+  /* ========== FONT WEIGHTS ========== */
+  .display-text, h1, h2, h3,
+  .section-heading, .section-number,
+  .hero-title, .hero-subtitle, .hero-tagline,
+  .tagline-hero, .color-name, .voice-header,
+  .principle-num, .principle-title,
+  .type-label, .type-display, .type-heading,
+  .logo-label, .phrase-tag, .tone-th, .tone-context,
+  .template-title, .template-example,
+  .sb-title, .dos-title, .donts-title, .bio-quote,
+  .footer-text, .closer-text {
+    font-weight: 900;
+  }
+
+  /* ========== SECTION NUMBERING ========== */
+  .section-number {
+    font-family: var(--font-display);
+    font-size: 7rem;
+    line-height: 1;
+    opacity: 0.06;
+    position: absolute;
+    top: 8mm;
+    right: 12mm;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .section-label {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 0.3em;
+  }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1.0;
+    margin-bottom: 0.5em;
+  }
+
+  .section-body {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  .section-body p { margin-bottom: 0.8em; }
+
+  /* ========== BACKGROUNDS ========== */
+  .bg-dark { background: var(--viva-black); color: var(--viva-white); }
+  .bg-cream { background: var(--viva-cream); color: var(--viva-black); }
+  .bg-red { background: var(--viva-red); color: var(--viva-white); }
+  .bg-gold { background: var(--viva-gold); color: var(--viva-black); }
+
+  /* ========== HALF-PAGE SYSTEM ========== */
+  .half-page {
+    overflow: hidden;
+    position: relative;
+    padding-left: 22mm;
+    padding-right: 22mm;
+  }
+  .half-page .section-number {
+    font-size: 5rem;
+    top: 5mm;
+    right: 10mm;
+  }
+  /* Color context for section numbers inside half-pages */
+  .half-page.bg-cream .section-number { color: var(--viva-red); }
+  .half-page.bg-dark .section-number { color: #fff; }
+  .half-page.bg-red .section-number { color: #000; opacity: 0.08; }
+  .half-page.bg-gold .section-number { color: var(--viva-red-dark); opacity: 0.08; }
+  .half-page.bg-cream .section-label { color: var(--viva-red); }
+  .half-page.bg-dark .section-label { color: var(--viva-gold); }
+  .half-page.bg-red .section-label { color: var(--viva-gold-pale); }
+  .half-page.bg-gold .section-label { color: var(--viva-red-dark); }
+
+  /* ========== STAR BULLETS ========== */
+  ul.stars { list-style: none; padding: 0; }
+  ul.stars li {
+    position: relative;
+    padding-left: 1.6em;
+    margin-bottom: 0.55em;
+    line-height: 1.5;
+    font-size: 0.82rem;
+  }
+  ul.stars li::before {
+    content: '\2605';
+    position: absolute;
+    left: 0;
+    font-size: 0.9em;
+  }
+
+  /* ===================================================
+     PAGE 1: COVER
+     =================================================== */
+  .page--cover {
+    background: var(--viva-black);
+  }
+  .page--cover::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(192,24,35,0.15) 0%, transparent 50%);
+  }
+  .corner-tl {
+    position: absolute; top: 0; left: 0; z-index: 1;
+    width: 0; height: 0;
+    border-top: 140px solid var(--viva-red);
+    border-right: 140px solid transparent;
+  }
+  .corner-br {
+    position: absolute; bottom: 0; right: 0; z-index: 1;
+    width: 0; height: 0;
+    border-bottom: 140px solid var(--viva-gold);
+    border-left: 140px solid transparent;
+  }
+  .cover-inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    text-align: center;
+  }
+  .cover-inner svg {
+    width: 320px; height: auto;
+    filter: drop-shadow(0 0 40px rgba(192,24,35,0.4));
+    margin-bottom: 2rem;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--viva-gold);
+    margin-bottom: 0.3em;
+  }
+  .hero-subtitle {
+    font-family: var(--font-display);
+    font-size: 5.5rem;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+    color: var(--viva-white);
+  }
+  .hero-tagline {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--viva-red);
+    letter-spacing: -0.01em;
+    margin-top: 1.2em;
+    text-transform: uppercase;
+  }
+
+  /* ===================================================
+     PAGE 2: THE BAND
+     =================================================== */
+  .bio-quote {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.45;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    position: relative;
+    padding: 1.2rem 0;
+    color: var(--viva-black);
+  }
+  .bio-quote::before {
+    content: none;
+  }
+  .bio-closer {
+    font-weight: bold;
+    color: var(--viva-red);
+    font-size: 0.9rem;
+  }
+
+  /* ===================================================
+     PAGE 3: TAGLINE
+     =================================================== */
+  .tagline-hero {
+    font-family: var(--font-display);
+    font-size: 6.5rem;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+  .tagline-hero span { display: block; }
+  .tagline-hero .t1 { color: var(--viva-gold); }
+  .tagline-hero .t2 { color: var(--viva-white); }
+  .tagline-hero .t3 { color: var(--viva-red); }
+
+  .abs-center-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+  }
+
+  /* ===================================================
+     PAGE 4 SPLIT: COLOR PALETTE + TYPOGRAPHY
+     =================================================== */
+  .color-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 0.8rem;
+  }
+  .swatch {
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--viva-white);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .swatch-preview {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .swatch-preview .star {
+    font-size: 1.6rem;
+    opacity: 0.3;
+    color: rgba(255,255,255,0.5);
+  }
+  .swatch-info {
+    padding: 0.4rem 0.6rem;
+    color: var(--viva-black);
+  }
+  .color-name {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.05em;
+  }
+  .color-hex {
+    font-family: 'Courier New', monospace;
+    font-size: 0.65rem;
+    color: #666;
+  }
+  .color-rgb {
+    font-family: 'Courier New', monospace;
+    font-size: 0.55rem;
+    color: #999;
+  }
+  .color-usage {
+    font-family: Georgia, serif;
+    font-size: 0.58rem;
+    color: #555;
+    margin-top: 0.15em;
+    line-height: 1.3;
+  }
+
+  .type-specimen { margin-top: 0.6rem; }
+  .type-row {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(172,137,47,0.15);
+    flex-wrap: wrap;
+  }
+  .type-label {
+    font-family: var(--font-display);
+    font-size: 0.6rem;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--viva-gold);
+    min-width: 80px;
+    font-weight: 700;
+  }
+  .type-display {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--viva-red);
+  }
+  .type-heading {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .type-body-bold {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    line-height: 1.5;
+    max-width: 380px;
+    font-weight: 900;
+  }
+  .type-body-serif {
+    font-family: Georgia, serif;
+    font-size: 0.72rem;
+    line-height: 1.55;
+    max-width: 380px;
+    color: #ccc;
+  }
+
+  /* ===================================================
+     PAGE 5 SPLIT: LOGO SYSTEM + BRAND VOICE
+     =================================================== */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 0.5rem;
+  }
+  .logo-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+  }
+  .logo-card--dark {
+    background: var(--viva-black);
+    border: 1px solid rgba(172,137,47,0.2);
+  }
+  .logo-card svg, .logo-card img {
+    width: 100%;
+    max-width: 120px;
+    height: auto;
+  }
+  .logo-label {
+    font-family: var(--font-display);
+    font-size: 0.5rem;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+    color: #999;
+  }
+  .logo-card--dark .logo-label { color: #666; }
+
+  .voice-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 0.6rem;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .voice-header {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    padding: 0.5rem 0.7rem;
+    text-align: center;
+  }
+  .voice-header--yes {
+    background: var(--viva-red);
+    color: var(--viva-white);
+  }
+  .voice-header--no {
+    background: #333;
+    color: #888;
+  }
+  .voice-cell {
+    padding: 0.5rem 0.7rem;
+    font-family: Georgia, serif;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .voice-cell--yes {
+    background: rgba(192,24,35,0.1);
+    color: var(--viva-white);
+  }
+  .voice-cell--no {
+    background: rgba(255,255,255,0.02);
+    color: #777;
+  }
+
+  /* ===================================================
+     PAGE 6 SPLIT: VOICE PRINCIPLES + PHRASE BANK
+     =================================================== */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 0.6rem;
+  }
+  .principle-card {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 0.8rem;
+  }
+  .principle-num {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--viva-gold);
+    line-height: 1;
+    margin-bottom: 0.15em;
+  }
+  .principle-title {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    color: var(--viva-white);
+    margin-bottom: 0.3em;
+  }
+  .principle-body {
+    font-family: Georgia, serif;
+    font-size: 0.6rem;
+    line-height: 1.45;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .phrase-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 0.5rem;
+  }
+  .phrase-tag {
+    font-family: var(--font-display);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    padding: 0.3em 0.7em;
+    border: 1.5px solid var(--viva-gold);
+    border-radius: 50px;
+    color: var(--viva-gold);
+  }
+  .phrase-tag--red {
+    border-color: var(--viva-red);
+    color: var(--viva-red);
+  }
+
+  /* ===================================================
+     PAGE 7 SPLIT: TONE MATRIX + DO'S/DON'TS
+     =================================================== */
+  .sub-label {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--viva-gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .tone-table { width: 100%; margin-top: 0.4rem; }
+  .tone-table table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .tone-th {
+    font-family: var(--font-display);
+    font-size: 0.55rem;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+    background: rgba(172,137,47,0.15);
+    color: var(--viva-gold);
+    border-bottom: 1.5px solid var(--viva-gold);
+  }
+  .tone-table td {
+    font-family: Georgia, serif;
+    font-size: 0.55rem;
+    padding: 0.3rem 0.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    vertical-align: top;
+    line-height: 1.4;
+  }
+  .tone-context {
+    font-family: var(--font-display) !important;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    font-size: 0.55rem !important;
+    color: var(--viva-red) !important;
+    white-space: nowrap;
+  }
+  .energy-bar {
+    display: inline-block;
+    height: 5px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--viva-red), var(--viva-gold));
+    vertical-align: middle;
+  }
+
+  .dos-donts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 0.8rem;
+  }
+  .dos-title, .donts-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5em;
+    padding-bottom: 0.2em;
+    border-bottom: 3px solid;
+  }
+  .dos-title { color: var(--viva-gold); border-color: var(--viva-gold); }
+  .donts-title { color: var(--viva-red); border-color: var(--viva-red); }
+  .dos-col li::before { content: '\2605'; color: var(--viva-gold) !important; }
+  .donts-col li::before { content: '\2716'; color: var(--viva-red) !important; font-size: 0.9em; }
+
+  /* ===================================================
+     PAGE 8 SPLIT: COPY TEMPLATES + SLEIGH BALL
+     =================================================== */
+  .template-card {
+    background: rgba(172,137,47,0.05);
+    border-left: 3px solid var(--viva-gold);
+    padding: 0.6rem 0.9rem;
+    margin-bottom: 0.6rem;
+    border-radius: 0 8px 8px 0;
+  }
+  .template-title {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--viva-gold);
+    margin-bottom: 0.3em;
+  }
+  .template-example {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: var(--viva-white);
+  }
+  .template-example .ph {
+    color: var(--viva-gold);
+    opacity: 0.7;
+  }
+
+  .sb-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 0.6rem;
+  }
+  .sb-card {
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+    padding: 0.8rem;
+    border: 1px solid rgba(172,137,47,0.2);
+  }
+  .sb-title {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--viva-gold);
+    margin-bottom: 0.3em;
+  }
+  .sb-body {
+    font-family: Georgia, serif;
+    font-size: 0.6rem;
+    line-height: 1.5;
+    color: #ddd;
+  }
+
+  /* ===================================================
+     PAGE 9: CLOSER
+     =================================================== */
+  .closer-text {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .footer-area {
+    position: absolute;
+    bottom: 15mm;
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+  .footer-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--viva-gold);
+    margin: 0 auto 1rem;
+  }
+  .footer-text {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: #555;
+  }
+  .footer-logo { width: 55px; margin: 0.8rem auto 0; opacity: 0.3; }
+  .footer-logo svg { width: 100%; height: auto; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: COVER ==================== -->
+<div class="page page--cover">
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+  <div class="cover-inner">
+    <svg viewBox="0 0 608.6 358.4" xmlns="http://www.w3.org/2000/svg">
+      <style>.st0{fill:#ac892f}.st1{fill:#c01823}</style>
+      <polyline class="st1" points="253.5 182.1 184.8 52 136.1 52 121.8 52 253.5 301.6 253.5 301.8"/>
+      <path class="st0" d="M176.7,75.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+      <path class="st0" d="M204.5,123.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+      <path class="st0" d="M232.3,171.6l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+      <path class="st0" d="M253.1,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+      <polyline class="st1" points="347.1 301.8 347.1 301.6 478.8 52 464.5 52 415.8 52 347.1 182.1"/>
+      <path class="st0" d="M423.6,74.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+      <path class="st0" d="M395.8,122.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+      <path class="st0" d="M368,170.5c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+      <rect class="st0" x="253.5" y="52" width="13.4" height="249.8"/>
+      <rect class="st0" x="280.3" y="52" width="13.4" height="249.8"/>
+      <rect class="st0" x="307" y="52" width="13.4" height="249.8"/>
+      <rect class="st0" x="333.7" y="52" width="13.4" height="249.8"/>
+      <polygon class="st1" points="489.2 301.8 426.1 301.8 394.5 241.7 426.3 182.5 489.2 301.8"/>
+      <path class="st0" d="M441.8,256.8l2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8Z"/>
+      <path class="st0" d="M372,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+    </svg>
+    <div class="hero-title">Brand Guidelines</div>
+    <div class="hero-subtitle">Viva Knievel</div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: THE BAND + TAGLINE ==================== -->
+<div class="page">
+  <!-- Top: The Band (cream) -->
+  <div class="half-page bg-cream" style="height: 157mm; padding-top: 8mm; padding-bottom: 6mm;">
+    <div class="stripe-bar" style="position: absolute; top: 0; left: 0; right: 0;"></div>
+    <span class="section-number" style="color: var(--viva-red);">01</span>
+    <div class="section-label" style="color: var(--viva-red); margin-top: 18px;">The Band</div>
+    <h2 class="section-heading" style="font-size: 2.6rem;">A Fearless American<br>Wrecking Ball</h2>
+    <div class="bio-quote" style="font-size: 1.05rem; padding: 0.6rem 0;">
+      Viva Knievel is an 8-to-100 piece fearless American wrecking ball. The band boasts chaotic stage shows, an unnecessary amount of sunglasses, face-melting guitar solos and earth-rumbling renditions of all your favorite songs that other bands are too afraid to play.
+    </div>
+    <div class="section-body" style="margin-top: 0.4rem; font-size: 0.82rem;">
+      <p>We take our audiences on a daredevil flight through the decades. We first concentrate on the songs that brought groove and swagger, Marshall's and Vistalites, big hair and bigger songs to the masses. Then, we show you what we're really made of.</p>
+      <p>Featuring a full horn-section, Viva Knievel gets down on it and delivers some of the best renditions of funk and soul your step-dad has ever heard. When you regain consciousness, we'll launch into modern mode and deliver all of your favorite contemporary hits with such a fervor and perfection, you'll swear you're dreaming.</p>
+      <p class="bio-closer">Well, you're not. You're witnessing the spectacle that is: Viva Knievel. You're welcome.</p>
+    </div>
+  </div>
+  <!-- Bottom: Tagline (dark) -->
+  <div class="half-page bg-dark" style="height: 140mm; padding-top: 0; padding-bottom: 0; position: relative;">
+    <div class="stripe-bar" style="position: absolute; top: 0; left: 0; right: 0;"></div>
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 90%;">
+      <div class="tagline-hero" style="font-size: 5rem;">
+        <span class="t1">Not Your</span>
+        <span class="t2">Stepdad's</span>
+        <span class="t3">Cover Band</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 4: COLOR PALETTE + TYPOGRAPHY (SPLIT) ==================== -->
+<div class="page">
+  <!-- TOP HALF: Color Palette (cream) — 135mm -->
+  <div class="half-page bg-cream" style="height: 135mm; padding-top: 8mm; padding-bottom: 5mm;">
+    <div class="stripe-bar" style="position: absolute; top: 0; left: 0; right: 0;"></div>
+    <span class="section-number">02</span>
+    <div class="section-label" style="margin-top: 18px;">Visual Identity</div>
+    <h2 class="section-heading" style="font-size: 2.2rem; margin-bottom: 0.3em;">Color Palette</h2>
+    <div class="section-body" style="font-size: 0.75rem; line-height: 1.5;">
+      <p style="margin-bottom: 0.4em;">Two colors. No compromises. Viva Red and Viva Gold are always paired &mdash; they're the brand's DNA, drawn from Evel Knievel's actual jumpsuit and Americana iconography.</p>
+    </div>
+    <div class="color-grid">
+      <div class="swatch">
+        <div class="swatch-preview" style="background: #C01823;"><span class="star">&#9733;</span></div>
+        <div class="swatch-info">
+          <div class="color-name">Viva Red</div>
+          <div class="color-hex">#C01823</div>
+          <div class="color-rgb">RGB 192, 24, 35</div>
+          <div class="color-usage">Logo letterforms, corner triangles, accent bars, star bullets, CTAs.</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-preview" style="background: #AC892F;"><span class="star">&#9733;</span></div>
+        <div class="swatch-info">
+          <div class="color-name">Viva Gold</div>
+          <div class="color-hex">#AC892F</div>
+          <div class="color-rgb">RGB 172, 137, 47</div>
+          <div class="color-usage">Stars, stripes, section headers, footer accents.</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-preview" style="background: #FFFFFF; border: 1px solid #eee;"><span class="star" style="color: rgba(0,0,0,0.08);">&#9733;</span></div>
+        <div class="swatch-info">
+          <div class="color-name">White</div>
+          <div class="color-hex">#FFFFFF</div>
+          <div class="color-rgb">RGB 255, 255, 255</div>
+          <div class="color-usage">Print backgrounds, text on dark surfaces.</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-preview" style="background: #0A0A0A;"><span class="star" style="color: rgba(255,255,255,0.1);">&#9733;</span></div>
+        <div class="swatch-info">
+          <div class="color-name">Black</div>
+          <div class="color-hex">#000000</div>
+          <div class="color-rgb">RGB 0, 0, 0</div>
+          <div class="color-usage">Body text, digital backgrounds, logo outline.</div>
+        </div>
+      </div>
+    </div>
+    <div class="section-body" style="margin-top: 0.6rem; font-size: 0.7rem; line-height: 1.4;">
+      <p><strong style="color: var(--viva-red);">Rules:</strong> White backgrounds for print. Black for digital/stage. Red + Gold always appear together. Never pastel. Never muted. This brand is LOUD.</p>
+    </div>
+  </div>
+
+  <!-- BOTTOM HALF: Typography (dark) — 162mm -->
+  <div class="half-page bg-dark" style="height: 162mm; padding-top: 12mm; padding-bottom: 8mm;">
+    <span class="section-number">03</span>
+    <div class="section-label" style="color: var(--viva-gold);">Typography</div>
+    <h2 class="section-heading" style="font-size: 1.6rem; margin-bottom: 0.3em;">Akzidenz Grotesk Pro<br>Extra Bold Condensed</h2>
+    <div class="section-body" style="font-size: 0.68rem; line-height: 1.5;">
+      <p style="margin-bottom: 0.3em;">Logo elements are custom lettering &mdash; always use source files. Everything else uses <strong>Berthold Akzidenz Grotesk Pro Extra Bold Condensed</strong>. Fallback: Arial Black, Helvetica Neue Bold.</p>
+    </div>
+    <div class="type-specimen" style="margin-top: 1rem;">
+      <div class="type-row" style="padding: 1rem 0;">
+        <div class="type-label" style="font-size: 0.7rem;">Display</div>
+        <div class="type-display" style="font-size: 2.2rem;">Viva Knievel</div>
+      </div>
+      <div class="type-row" style="padding: 1rem 0;">
+        <div class="type-label" style="font-size: 0.7rem;">Headlines</div>
+        <div class="type-heading" style="font-size: 1.3rem;">A Cover Band That Defies Gravity</div>
+      </div>
+      <div class="type-row" style="padding: 1rem 0;">
+        <div class="type-label" style="font-size: 0.7rem;">Body (Bold)</div>
+        <div class="type-body-bold" style="font-size: 0.8rem;">CHAOTIC STAGE SHOWS, FACE-MELTING GUITAR SOLOS AND EARTH-RUMBLING RENDITIONS</div>
+      </div>
+      <div class="type-row" style="padding: 1rem 0;">
+        <div class="type-label" style="font-size: 0.7rem;">Body (Serif)</div>
+        <div class="type-body-serif" style="font-size: 0.82rem;">Featuring a full horn-section, Viva Knievel gets down on it and delivers some of the best renditions of funk and soul.</div>
+      </div>
+    </div>
+    <div class="stripe-bar" style="position: absolute; bottom: 0; left: 0; right: 0;"></div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 5: LOGO SYSTEM + BRAND VOICE (SPLIT) ==================== -->
+<div class="page">
+  <!-- TOP HALF: Logo System (cream) — 115mm -->
+  <div class="half-page bg-cream" style="height: 115mm; padding-top: 8mm; padding-bottom: 4mm;">
+    <span class="section-number">04</span>
+    <div class="section-label" style="color: var(--viva-red);">Logo System</div>
+    <h2 class="section-heading" style="font-size: 2rem; margin-bottom: 0.3em;">The Mark</h2>
+    <div class="section-body" style="font-size: 0.72rem; line-height: 1.4;">
+      <p style="margin-bottom: 0.4em;">Two lockups: the full oval badge for hero placement, and the VK monogram for compact use. Both are custom lettering &mdash; never recreate. Always use source files.</p>
+    </div>
+    <div class="logo-grid">
+      <!-- Full Lockup - Light -->
+      <div class="logo-card">
+        <img src="viva-knievel-full-logo.png" alt="Full Lockup - Light" style="max-width: 120px;">
+        <div class="logo-label">Full Lockup &mdash; Light</div>
+      </div>
+      <!-- Full Lockup - Dark -->
+      <div class="logo-card logo-card--dark">
+        <img src="viva-knievel-full-logo.png" alt="Full Lockup - Dark" style="max-width: 120px;">
+        <div class="logo-label">Full Lockup &mdash; Dark</div>
+      </div>
+      <!-- VK Monogram - Light -->
+      <div class="logo-card">
+        <svg viewBox="0 0 608.6 358.4" xmlns="http://www.w3.org/2000/svg" style="max-width:90px;">
+          <style>.m0{fill:#ac892f}.m1{fill:#c01823}</style>
+          <polyline class="m1" points="253.5 182.1 184.8 52 136.1 52 121.8 52 253.5 301.6 253.5 301.8"/>
+          <path class="m0" d="M176.7,75.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+          <path class="m0" d="M204.5,123.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+          <path class="m0" d="M232.3,171.6l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+          <path class="m0" d="M253.1,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+          <polyline class="m1" points="347.1 301.8 347.1 301.6 478.8 52 464.5 52 415.8 52 347.1 182.1"/>
+          <path class="m0" d="M423.6,74.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+          <path class="m0" d="M395.8,122.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+          <path class="m0" d="M368,170.5c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+          <rect class="m0" x="253.5" y="52" width="13.4" height="249.8"/>
+          <rect class="m0" x="280.3" y="52" width="13.4" height="249.8"/>
+          <rect class="m0" x="307" y="52" width="13.4" height="249.8"/>
+          <rect class="m0" x="333.7" y="52" width="13.4" height="249.8"/>
+          <polygon class="m1" points="489.2 301.8 426.1 301.8 394.5 241.7 426.3 182.5 489.2 301.8"/>
+          <path class="m0" d="M441.8,256.8l2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8Z"/>
+          <path class="m0" d="M372,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+        </svg>
+        <div class="logo-label">VK Monogram &mdash; Light</div>
+      </div>
+      <!-- VK Monogram - Dark -->
+      <div class="logo-card logo-card--dark">
+        <svg viewBox="0 0 608.6 358.4" xmlns="http://www.w3.org/2000/svg" style="max-width:90px;">
+          <style>.n0{fill:#ac892f}.n1{fill:#c01823}</style>
+          <polyline class="n1" points="253.5 182.1 184.8 52 136.1 52 121.8 52 253.5 301.6 253.5 301.8"/>
+          <path class="n0" d="M176.7,75.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+          <path class="n0" d="M204.5,123.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+          <path class="n0" d="M232.3,171.6l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+          <path class="n0" d="M253.1,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+          <polyline class="n1" points="347.1 301.8 347.1 301.6 478.8 52 464.5 52 415.8 52 347.1 182.1"/>
+          <path class="n0" d="M423.6,74.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+          <path class="n0" d="M395.8,122.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+          <path class="n0" d="M368,170.5c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+          <rect class="n0" x="253.5" y="52" width="13.4" height="249.8"/>
+          <rect class="n0" x="280.3" y="52" width="13.4" height="249.8"/>
+          <rect class="n0" x="307" y="52" width="13.4" height="249.8"/>
+          <rect class="n0" x="333.7" y="52" width="13.4" height="249.8"/>
+          <polygon class="n1" points="489.2 301.8 426.1 301.8 394.5 241.7 426.3 182.5 489.2 301.8"/>
+          <path class="n0" d="M441.8,256.8l2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8Z"/>
+          <path class="n0" d="M372,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+        </svg>
+        <div class="logo-label">VK Monogram &mdash; Dark</div>
+      </div>
+    </div>
+    <div class="section-body" style="margin-top: 0.5rem; font-size: 0.65rem; line-height: 1.4;">
+      <p><strong style="color: var(--viva-gold);">Available formats:</strong> AI, PNG, SVG, PDF. Full oval lockup for hero use. VK monogram for footers, merch, and compact placement.</p>
+    </div>
+  </div>
+
+  <!-- BOTTOM HALF: Brand Voice (dark) — 182mm -->
+  <div class="half-page bg-dark" style="height: 182mm; padding-top: 10mm; padding-bottom: 8mm;">
+    <span class="section-number">05</span>
+    <div class="section-label" style="color: var(--viva-gold);">Brand Voice</div>
+    <h2 class="section-heading" style="font-size: 2.4rem; margin-bottom: 0.4em;">The Jester &times;<br>The Outlaw</h2>
+    <div class="section-body" style="font-size: 0.82rem; line-height: 1.6;">
+      <p style="margin-bottom: 0.5em;">The voice is a <strong><em>drunk best man giving a toast</em></strong> &mdash; confident, funny, slightly unhinged, but everyone's having a great time. Entertainment through rebellion. The band breaks rules but the goal is always fun, never aggression.</p>
+    </div>
+    <div style="margin-top: 0.6rem;">
+      <div class="sub-label" style="font-size: 0.8rem;">We Are / We Are Not</div>
+    </div>
+    <div class="voice-table" style="margin-top: 0.8rem;">
+      <div class="voice-header voice-header--yes">&#9733; We Are</div>
+      <div class="voice-header voice-header--no">&#10006; We Are Not</div>
+      <div class="voice-cell voice-cell--yes">Loud, bold, ALL CAPS energy</div>
+      <div class="voice-cell voice-cell--no">Quiet, understated, subtle</div>
+      <div class="voice-cell voice-cell--yes">Self-deprecating and self-aware</div>
+      <div class="voice-cell voice-cell--no">Earnest or self-important</div>
+      <div class="voice-cell voice-cell--yes">Conversational and direct</div>
+      <div class="voice-cell voice-cell--no">Formal or corporate</div>
+      <div class="voice-cell voice-cell--yes">Absurdly confident</div>
+      <div class="voice-cell voice-cell--no">Actually arrogant</div>
+      <div class="voice-cell voice-cell--yes">Funny first, informative second</div>
+      <div class="voice-cell voice-cell--no">Dry, factual, press-release style</div>
+      <div class="voice-cell voice-cell--yes">Inclusive and welcoming</div>
+      <div class="voice-cell voice-cell--no">Exclusive, gatekeeping, or elitist</div>
+      <div class="voice-cell voice-cell--yes">Rock &amp; roll with a wink</div>
+      <div class="voice-cell voice-cell--no">Punk with a chip on the shoulder</div>
+      <div class="voice-cell voice-cell--yes">Playfully defiant</div>
+      <div class="voice-cell voice-cell--no">Genuinely confrontational</div>
+      <div class="voice-cell voice-cell--yes">Over-the-top on purpose</div>
+      <div class="voice-cell voice-cell--no">Accidentally try-hard</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 6: VOICE PRINCIPLES + PHRASE BANK (SPLIT) ==================== -->
+<div class="page">
+  <!-- TOP HALF: Voice Principles (red) — 124mm -->
+  <div class="half-page bg-red" style="height: 124mm; padding-top: 8mm; padding-bottom: 5mm;">
+    <span class="section-number">06</span>
+    <div class="section-label" style="color: var(--viva-gold-pale);">Voice Principles</div>
+    <h2 class="section-heading" style="font-size: 2rem; margin-bottom: 0.3em;">Five Rules</h2>
+    <div class="principles-grid" style="gap: 10px; margin-top: 0.8rem;">
+      <div class="principle-card" style="padding: 1rem;">
+        <div class="principle-num" style="font-size: 1.8rem;">01</div>
+        <div class="principle-title" style="font-size: 0.9rem;">Lead With the Joke</div>
+        <div class="principle-body" style="font-size: 0.68rem;">Every piece of copy should make someone smile before it informs them.</div>
+      </div>
+      <div class="principle-card" style="padding: 1rem;">
+        <div class="principle-num" style="font-size: 1.8rem;">02</div>
+        <div class="principle-title" style="font-size: 0.9rem;">Exaggerate Fearlessly</div>
+        <div class="principle-body" style="font-size: 0.68rem;">If it can be described as "earth-rumbling" or "face-melting," it should be.</div>
+      </div>
+      <div class="principle-card" style="padding: 1rem;">
+        <div class="principle-num" style="font-size: 1.8rem;">03</div>
+        <div class="principle-title" style="font-size: 0.9rem;">Break the Fourth Wall</div>
+        <div class="principle-body" style="font-size: 0.68rem;">Acknowledge the absurdity. "We're a cover band, but we're YOUR cover band."</div>
+      </div>
+      <div class="principle-card" style="padding: 1rem;">
+        <div class="principle-num" style="font-size: 1.8rem;">04</div>
+        <div class="principle-title" style="font-size: 0.9rem;">Self-Deprecation = Power</div>
+        <div class="principle-body" style="font-size: 0.68rem;">Calling yourself out before anyone else can is confidence, not weakness.</div>
+      </div>
+      <div class="principle-card" style="grid-column: 1 / -1; padding: 1rem;">
+        <div class="principle-num" style="font-size: 1.8rem;">05</div>
+        <div class="principle-title" style="font-size: 0.9rem;">Keep It Short &amp; Punchy</div>
+        <div class="principle-body" style="font-size: 0.68rem;">The voice works best in bursts &mdash; taglines, one-liners, and short paragraphs.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM HALF: Phrase Bank (dark) — 173mm -->
+  <div class="half-page bg-dark" style="height: 173mm; padding-top: 6mm; padding-bottom: 10mm; display: flex; flex-direction: column;">
+    <div class="stripe-bar" style="position: absolute; top: 0; left: 0; right: 0;"></div>
+    <span class="section-number">07</span>
+    <div class="section-label" style="color: var(--viva-gold); margin-top: 20px;">Phrase Bank</div>
+    <h2 class="section-heading" style="font-size: 2.4rem; margin-bottom: 0.6em;">The Viva Knievel Vocabulary</h2>
+    <div class="phrase-bank" style="gap: 10px; flex: 1; align-content: space-evenly;">
+      <span class="phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"Of Course You Want To See Us"</span>
+      <span class="phrase-tag--red phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"Just You Watch"</span>
+      <span class="phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"How Neat Is That?"</span>
+      <span class="phrase-tag--red phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"You're Welcome."</span>
+      <span class="phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"Fearless American Wrecking Ball"</span>
+      <span class="phrase-tag--red phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"Feats That Seem Impossible"</span>
+      <span class="phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"Face-Melting Guitar Solos"</span>
+      <span class="phrase-tag--red phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"Earth-Rumbling Renditions"</span>
+      <span class="phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"Unnecessary Amount of Sunglasses"</span>
+      <span class="phrase-tag--red phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"Songs Other Bands Are Too Afraid To Play"</span>
+      <span class="phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"The Spectacle That Is: Viva Knievel"</span>
+      <span class="phrase-tag--red phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"When You Regain Consciousness"</span>
+      <span class="phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"Daredevil Flight Through the Decades"</span>
+      <span class="phrase-tag--red phrase-tag" style="font-size: 0.8rem; padding: 0.5em 1em;">"Marshall's and Vistalites"</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 7: TONE MATRIX + DO'S/DON'TS (SPLIT) ==================== -->
+<div class="page">
+  <!-- TOP HALF: Tone Matrix (dark) — 112mm -->
+  <div class="half-page bg-dark" style="height: 112mm; padding-top: 4mm; padding-bottom: 5mm;">
+    <div class="stripe-bar" style="position: absolute; top: 0; left: 0; right: 0;"></div>
+    <div style="margin-top: 20px;">
+      <div class="sub-label" style="font-size: 0.8rem;">08 &mdash; Tone by Context</div>
+      <h2 class="section-heading" style="font-size: 2.2rem; margin-bottom: 0.5em;">Dial It Up, Never Down</h2>
+    </div>
+    <div class="tone-table">
+      <table>
+        <tr>
+          <th class="tone-th" style="font-size: 0.65rem; padding: 0.5rem 0.6rem;">Context</th>
+          <th class="tone-th" style="font-size: 0.65rem; padding: 0.5rem 0.6rem;">Tone</th>
+          <th class="tone-th" style="font-size: 0.65rem; padding: 0.5rem 0.6rem;">Energy</th>
+          <th class="tone-th" style="font-size: 0.65rem; padding: 0.5rem 0.6rem;">Example</th>
+        </tr>
+        <tr>
+          <td class="tone-context" style="font-size: 0.65rem !important; padding: 0.45rem 0.6rem;">Social Media</td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">Brash, casual, ALL CAPS moments</td>
+          <td style="padding: 0.45rem 0.6rem;"><span class="energy-bar" style="width:48px;"></span></td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">"OF COURSE YOU WANT TO SEE US"</td>
+        </tr>
+        <tr>
+          <td class="tone-context" style="font-size: 0.65rem !important; padding: 0.45rem 0.6rem;">Event Announcements</td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">Excited, slightly unhinged</td>
+          <td style="padding: 0.45rem 0.6rem;"><span class="energy-bar" style="width:44px;"></span></td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">"JUST YOU WATCH"</td>
+        </tr>
+        <tr>
+          <td class="tone-context" style="font-size: 0.65rem !important; padding: 0.45rem 0.6rem;">Merch</td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">Self-aware, tongue-in-cheek</td>
+          <td style="padding: 0.45rem 0.6rem;"><span class="energy-bar" style="width:40px;"></span></td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">"HOW NEAT IS THAT?"</td>
+        </tr>
+        <tr>
+          <td class="tone-context" style="font-size: 0.65rem !important; padding: 0.45rem 0.6rem;">Newsletters</td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">Warm, conversational, honest</td>
+          <td style="padding: 0.45rem 0.6rem;"><span class="energy-bar" style="width:36px;"></span></td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">"...probably only twice a year, but they'll be really good."</td>
+        </tr>
+        <tr>
+          <td class="tone-context" style="font-size: 0.65rem !important; padding: 0.45rem 0.6rem;">Sleigh Ball</td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">Holiday spectacle meets rock energy</td>
+          <td style="padding: 0.45rem 0.6rem;"><span class="energy-bar" style="width:44px;"></span></td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">Festive + rebellious mashup</td>
+        </tr>
+        <tr>
+          <td class="tone-context" style="font-size: 0.65rem !important; padding: 0.45rem 0.6rem;">Booking / Press</td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">Professional but still loose</td>
+          <td style="padding: 0.45rem 0.6rem;"><span class="energy-bar" style="width:32px;"></span></td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">Credentials + colorful language</td>
+        </tr>
+        <tr>
+          <td class="tone-context" style="font-size: 0.65rem !important; padding: 0.45rem 0.6rem;">Contact</td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">Friendly, helpful, self-deprecating</td>
+          <td style="padding: 0.45rem 0.6rem;"><span class="energy-bar" style="width:28px;"></span></td>
+          <td style="font-size: 0.65rem; padding: 0.45rem 0.6rem;">"We probably can't, but we encourage trying."</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- BOTTOM HALF: Do's and Don'ts (cream) — 185mm -->
+  <div class="half-page bg-cream" style="height: 185mm; padding-top: 12mm; padding-bottom: 10mm;">
+    <span class="section-number" style="color: var(--viva-red);">09</span>
+    <div class="section-label" style="color: var(--viva-red);">Writing Rules</div>
+    <h2 class="section-heading" style="font-size: 2.8rem; margin-bottom: 0.6em;">Do This.<br>Not That.</h2>
+    <div class="dos-donts" style="margin-top: 1.2rem; gap: 2rem;">
+      <div class="dos-col">
+        <div class="dos-title" style="font-size: 1.8rem;">Do</div>
+        <ul class="stars" style="font-size: 0.92rem;">
+          <li style="margin-bottom: 0.85em;">Use ALL CAPS for emphasis on key phrases</li>
+          <li style="margin-bottom: 0.85em;">Write like you're talking to a friend at a bar</li>
+          <li style="margin-bottom: 0.85em;">Exaggerate with confidence</li>
+          <li style="margin-bottom: 0.85em;">Make fun of yourselves before anyone else can</li>
+          <li style="margin-bottom: 0.85em;">Keep paragraphs to 1&ndash;3 sentences max</li>
+          <li style="margin-bottom: 0.85em;">Use the word "fearless" liberally</li>
+          <li style="margin-bottom: 0.85em;">Address the audience directly ("you," "your")</li>
+          <li style="margin-bottom: 0.85em;">End with a confident, slightly cocky CTA</li>
+        </ul>
+      </div>
+      <div class="donts-col">
+        <div class="donts-title" style="font-size: 1.8rem;">Don't</div>
+        <ul class="stars" style="font-size: 0.92rem;">
+          <li style="margin-bottom: 0.85em;">Write press-release language ("We are pleased to announce...")</li>
+          <li style="margin-bottom: 0.85em;">Use corporate buzzwords ("synergy," "leverage")</li>
+          <li style="margin-bottom: 0.85em;">Be mean-spirited or exclusionary</li>
+          <li style="margin-bottom: 0.85em;">Take yourself too seriously for more than one sentence</li>
+          <li style="margin-bottom: 0.85em;">Use passive voice</li>
+          <li style="margin-bottom: 0.85em;">Write long-form essays</li>
+          <li style="margin-bottom: 0.85em;">Apologize for being a cover band &mdash; own it and flip it</li>
+          <li style="margin-bottom: 0.85em;">Use stock photography or generic design assets</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 8: COPY TEMPLATES + SLEIGH BALL (SPLIT) ==================== -->
+<div class="page">
+  <!-- TOP HALF: Copy Templates (dark) — 118mm -->
+  <div class="half-page bg-dark" style="height: 118mm; padding-top: 4mm; padding-bottom: 4mm;">
+    <div class="stripe-bar" style="position: absolute; top: 0; left: 0; right: 0;"></div>
+    <span class="section-number">10</span>
+    <div class="section-label" style="color: var(--viva-gold); margin-top: 20px;">Copy Templates</div>
+    <h2 class="section-heading" style="font-size: 2rem; margin-bottom: 0.4em;">Steal These</h2>
+    <div class="template-card">
+      <div class="template-title">Show Announcement</div>
+      <div class="template-example">
+        <span class="ph">[VENUE]</span>. <span class="ph">[DATE]</span>. <span class="ph">[TIME]</span>.<br>
+        We're bringing the wrecking ball to <span class="ph">[city]</span>. OF COURSE YOU WANT TO BE THERE.<br>
+        Tickets: <span class="ph">[link]</span>
+      </div>
+    </div>
+    <div class="template-card">
+      <div class="template-title">Merch Drop</div>
+      <div class="template-example">
+        New merch just dropped. You can now own <span class="ph">[ITEM]</span> with our name on it. HOW NEAT IS THAT?
+      </div>
+    </div>
+    <div class="template-card">
+      <div class="template-title">Social Post Formula</div>
+      <div class="template-example">
+        <span class="ph">[Bold statement]</span>. <span class="ph">[Self-deprecating follow-up]</span>. <span class="ph">[CTA]</span>.<br>
+        "We just played the best show of our lives. Okay maybe top five. JUST YOU WATCH what's next."
+      </div>
+    </div>
+    <div class="template-card">
+      <div class="template-title">Sleigh Ball Announcement</div>
+      <div class="template-example">
+        SLEIGH BALL <span class="ph">[YEAR]</span> IS HAPPENING.<br>
+        <span class="ph">[Date]</span>. First Avenue.<br>
+        Get your tickets before they're gone and you're stuck explaining why you missed it.
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM HALF: Sleigh Ball (gold) — 179mm -->
+  <div class="half-page bg-gold" style="height: 179mm; padding-top: 12mm; padding-bottom: 10mm;">
+    <span class="section-number">11</span>
+    <div class="section-label" style="color: var(--viva-red-dark);">Sub-Brand</div>
+    <h2 class="section-heading" style="font-size: 2.6rem; margin-bottom: 0.4em;">Sleigh Ball</h2>
+    <div class="section-body" style="font-size: 0.82rem; line-height: 1.5; color: var(--viva-black);">
+      <p style="margin-bottom: 0.5em;">Annual holiday concert at <strong>First Avenue</strong>, Minneapolis. Same irreverent voice, layered with holiday spectacle. Think: "Die Hard is a Christmas movie" energy &mdash; rock &amp; roll IS the holiday spirit.</p>
+    </div>
+    <div class="sb-grid" style="gap: 14px; margin-top: 1rem;">
+      <div class="sb-card" style="padding: 1.2rem;">
+        <div class="sb-title" style="font-size: 0.85rem; margin-bottom: 0.4em;">Production</div>
+        <div class="sb-body" style="font-size: 0.75rem; line-height: 1.6;">LED "Neon" Viva Knievel logo in CNC-routed plexiglass. Custom horn/drum/key risers spanning 27'. DMX-controlled LED light tubes. Arena-level thinking in a club-level venue.</div>
+      </div>
+      <div class="sb-card" style="padding: 1.2rem;">
+        <div class="sb-title" style="font-size: 0.85rem; margin-bottom: 0.4em;">Visual Shift</div>
+        <div class="sb-body" style="font-size: 0.75rem; line-height: 1.6;">Adds festive reds, golds, and illustrated holiday elements to the core palette. Sleigh Ball logo features red flame + white star iconography.</div>
+      </div>
+      <div class="sb-card" style="padding: 1.2rem;">
+        <div class="sb-title" style="font-size: 0.85rem; margin-bottom: 0.4em;">Voice Shift</div>
+        <div class="sb-body" style="font-size: 0.75rem; line-height: 1.6;">Holiday absurdity delivered with the band's signature swagger. Internal docs use "JOE BAGADONUTS" as placeholder names. The humor never stops.</div>
+      </div>
+      <div class="sb-card" style="padding: 1.2rem;">
+        <div class="sb-title" style="font-size: 0.85rem; margin-bottom: 0.4em;">Scale</div>
+        <div class="sb-body" style="font-size: 0.75rem; line-height: 1.6;">18 performers. 32-channel input list. Guest vocalists. Professional photography by Michael Doucot. This is not a cover band gig. This is a production.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 9: CLOSER ==================== -->
+<div class="page bg-dark">
+  <div class="stripe-bar"></div>
+  <div class="abs-center-wrapper" style="width: 90%;">
+    <div style="text-align: center;">
+      <div class="closer-text" style="font-size: 2rem; color: var(--viva-gold); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.3em;">
+        You're Witnessing the Spectacle<br>That Is:
+      </div>
+      <img src="viva-knievel-full-logo.png" alt="Viva Knievel" style="width: 380px; height: auto; margin: 0.8rem auto 0.6rem; display: block; filter: drop-shadow(0 0 30px rgba(192,24,35,0.3));">
+      <div class="closer-text" style="font-size: 1.8rem; color: var(--viva-red); letter-spacing: -0.01em;">
+        You're Welcome.
+      </div>
+    </div>
+  </div>
+  <div class="footer-area">
+    <div class="footer-rule"></div>
+    <div class="footer-text">vivaknievelband.com &bull; vivaknievelband@gmail.com</div>
+    <div class="footer-text" style="margin-top: 0.3rem;">Brand Guidelines &mdash; 2026</div>
+    <div class="footer-logo">
+      <svg viewBox="0 0 608.6 358.4" xmlns="http://www.w3.org/2000/svg">
+        <style>.f0{fill:#ac892f}.f1{fill:#c01823}</style>
+        <polyline class="f1" points="253.5 182.1 184.8 52 136.1 52 121.8 52 253.5 301.6 253.5 301.8"/>
+        <path class="f0" d="M176.7,75.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+        <path class="f0" d="M204.5,123.7l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1s.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1Z"/>
+        <path class="f0" d="M232.3,171.6l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+        <path class="f0" d="M253.1,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+        <polyline class="f1" points="347.1 301.8 347.1 301.6 478.8 52 464.5 52 415.8 52 347.1 182.1"/>
+        <path class="f0" d="M423.6,74.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+        <path class="f0" d="M395.8,122.6c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7s0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+        <path class="f0" d="M368,170.5c.1-.4.5-.7.9-.7h8.2s2.5-7.8,2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1Z"/>
+        <rect class="f0" x="253.5" y="52" width="13.4" height="249.8"/>
+        <rect class="f0" x="280.3" y="52" width="13.4" height="249.8"/>
+        <rect class="f0" x="307" y="52" width="13.4" height="249.8"/>
+        <rect class="f0" x="333.7" y="52" width="13.4" height="249.8"/>
+        <polygon class="f1" points="489.2 301.8 426.1 301.8 394.5 241.7 426.3 182.5 489.2 301.8"/>
+        <path class="f0" d="M441.8,256.8l2.5,7.8c.1.4,0,.8-.4,1.1-.2.1-.4.2-.6.2s-.4,0-.6-.2l-6.6-4.8-6.6,4.8c-.3.2-.8.3-1.2,0-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1l-6.6,4.8Z"/>
+        <path class="f0" d="M372,214.4l-6.6,4.8,2.5,7.8c.1.4,0,.8-.4,1.1-.3.3-.8.3-1.2,0l-6.6-4.8-6.6,4.8c-.2.1-.4.2-.6.2s-.4,0-.6-.2c-.3-.3-.5-.7-.4-1.1l2.5-7.8-6.6-4.8c-.3-.3-.5-.7-.4-1.1.1-.4.5-.7.9-.7h8.2l2.5-7.8c.1-.4.5-.7.9-.7s.8.3.9.7l2.5,7.8h8.2c.4,0,.8.3.9.7.1.4,0,.8-.4,1.1Z"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
