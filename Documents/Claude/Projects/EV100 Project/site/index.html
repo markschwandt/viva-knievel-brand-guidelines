@@ -879,20 +879,20 @@
       background: linear-gradient(90deg, rgba(255,255,255,0.15), transparent);
     }
 
-    .axis-pole--moments { top: 12%; left: 28%; color: var(--text-secondary); }
+    .axis-pole--moments { top: 22%; left: 50%; transform: translateX(-50%); color: var(--text-secondary); }
     .axis-pole--moments::after {
-      top: 100%; left: 50%; width: 1px; height: clamp(60px, 12vh, 150px);
-      background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent);
+      top: 100%; left: 50%; transform: translateX(-50%); width: 1px; height: 28vh;
+      background: linear-gradient(180deg, rgba(255,255,255,0.15), transparent);
     }
-    .axis-pole--future { top: 47%; right: 8%; color: var(--text-primary); }
+    .axis-pole--future { top: 50%; right: 15%; transform: translateY(-50%); color: var(--text-primary); }
     .axis-pole--future::after {
-      top: 50%; right: 100%; margin-right: 8px; width: clamp(60px, 12vw, 180px); height: 1px;
-      background: linear-gradient(270deg, rgba(255,255,255,0.2), transparent);
+      top: 50%; right: 100%; transform: translateY(-50%); margin-right: 10px; width: 12vw; height: 1px;
+      background: linear-gradient(270deg, rgba(255,255,255,0.15), transparent);
     }
-    .axis-pole--heritage { bottom: 8%; left: 22%; color: var(--text-muted); }
+    .axis-pole--heritage { bottom: 15%; left: 50%; transform: translateX(-50%); color: var(--text-muted); }
     .axis-pole--heritage::after {
-      bottom: 100%; left: 50%; width: 1px; height: clamp(60px, 10vh, 120px);
-      background: linear-gradient(0deg, rgba(255,255,255,0.15), transparent);
+      bottom: 100%; left: 50%; transform: translateX(-50%); width: 1px; height: 25vh;
+      background: linear-gradient(0deg, rgba(255,255,255,0.12), transparent);
     }
 
     /* Legend */
