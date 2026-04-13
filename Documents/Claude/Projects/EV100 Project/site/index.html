@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EV100 — Eindhoven</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
@@ -81,7 +84,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 80px 60px 80px 240px;
+      padding: 80px 80px 80px 100px;
       overflow: hidden;
     }
 
@@ -191,14 +194,21 @@
       font-size: 9px;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      color: rgba(255, 255, 255, 0.25);
-      transition: color 0.4s;
+      color: rgba(255, 255, 255, 0);
+      transition: color 0.4s, opacity 0.4s;
       white-space: nowrap;
+      opacity: 0;
+    }
+
+    .side-nav:hover .nav-label {
+      opacity: 1;
+      color: rgba(255, 255, 255, 0.25);
     }
 
     .nav-item.active .nav-dot { transform: scale(1.6); }
-    .nav-item.active .nav-label { color: rgba(255, 255, 255, 0.9); }
-    .nav-item:hover .nav-label { color: rgba(255, 255, 255, 0.6); }
+    .nav-item.active .nav-label { opacity: 1; color: rgba(255, 255, 255, 0.9); }
+    .side-nav:hover .nav-item.active .nav-label { color: rgba(255, 255, 255, 0.9); }
+    .side-nav:hover .nav-item:hover .nav-label { color: rgba(255, 255, 255, 0.6); }
 
     /* Nav dot colors per section */
     .nav-item.active[data-section="hero"] .nav-dot,
