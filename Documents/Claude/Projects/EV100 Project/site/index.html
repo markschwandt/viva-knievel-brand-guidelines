@@ -4,56 +4,65 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EV100 — Eindhoven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
   <style>
     /* ============================================================
        CSS CUSTOM PROPERTIES
     ============================================================ */
     :root {
-      --ev-red: #ED1C24;
-      --ev-purple: #6706EF;
-      --ev-blue: #1EA0D2;
-      --bg-base: #0D0D0D;
+      --bg-primary: #0D0D0D;
+      --bg-secondary: #141414;
       --text-primary: #FFFFFF;
-      --text-secondary: rgba(255, 255, 255, 0.6);
-      --font-headline: 'Berthold Akzidenz Grotesk Pro', 'Arial Black', 'Helvetica Neue', sans-serif;
-      --font-body: 'Berthold Akzidenz Grotesk Pro', 'Helvetica Neue', Arial, sans-serif;
+      --text-secondary: #CCCCCC;
+      --text-muted: #888888;
+      --red: #E5202E;
+      --purple: #7B00FF;
+      --cyan: #00B4D8;
+      --magenta: #CC00AA;
+      --yellow-green: #AACC00;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     /* ============================================================
-       RESET
+       RESET & BASE
     ============================================================ */
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-    /* ============================================================
-       BASE
-    ============================================================ */
     html {
-      scroll-snap-type: y mandatory;
       scroll-behavior: smooth;
     }
 
     body {
-      background: var(--bg-base);
+      background: var(--bg-primary);
       color: var(--text-primary);
       font-family: var(--font-body);
       overflow-x: hidden;
     }
 
-    /* ============================================================
-       GRAIN TEXTURE OVERLAY
-    ============================================================ */
+    /* Film grain overlay */
     body::after {
       content: '';
       position: fixed;
       inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
-      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+      opacity: 0.04;
       pointer-events: none;
       z-index: 9999;
+    }
+
+    /* ============================================================
+       GRADIENT TOP BAR
+    ============================================================ */
+    .gradient-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--magenta), var(--purple), #3355DD, var(--cyan));
+      z-index: 10000;
     }
 
     /* ============================================================
@@ -61,181 +70,43 @@
     ============================================================ */
     .scene {
       min-height: 100vh;
-      scroll-snap-align: start;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 80px 120px;
+      padding: 100px 120px;
       overflow: hidden;
+    }
+
+    .scene--auto {
+      height: auto;
+      min-height: auto;
+      padding-top: 120px;
+      padding-bottom: 120px;
     }
 
     .scene-content {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       max-width: 1200px;
       width: 100%;
     }
 
     /* ============================================================
-       SCENE BACKGROUND GRADIENTS
+       PHOTOGRAPHIC GRADIENT BACKGROUNDS
+       Using the actual deck image with CSS transforms per section
     ============================================================ */
-
-    /* Scene 01 — Hero: Animated red + purple + blue */
-    .scene-01::before {
-      content: '';
+    .scene-bg {
       position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 20% 50%, rgba(237, 28, 36, 0.3) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 30%, rgba(103, 6, 239, 0.2) 0%, transparent 60%),
-        radial-gradient(ellipse at 60% 80%, rgba(30, 160, 210, 0.1) 0%, transparent 50%);
-      z-index: 0;
-      animation: heroGradientShift 12s ease-in-out infinite alternate;
-    }
-
-    @keyframes heroGradientShift {
-      0% {
-        background:
-          radial-gradient(ellipse at 20% 50%, rgba(237, 28, 36, 0.3) 0%, transparent 60%),
-          radial-gradient(ellipse at 80% 30%, rgba(103, 6, 239, 0.2) 0%, transparent 60%),
-          radial-gradient(ellipse at 60% 80%, rgba(30, 160, 210, 0.1) 0%, transparent 50%);
-      }
-      100% {
-        background:
-          radial-gradient(ellipse at 40% 60%, rgba(237, 28, 36, 0.25) 0%, transparent 55%),
-          radial-gradient(ellipse at 70% 20%, rgba(103, 6, 239, 0.25) 0%, transparent 65%),
-          radial-gradient(ellipse at 30% 70%, rgba(30, 160, 210, 0.15) 0%, transparent 55%);
-      }
-    }
-
-    /* Scene 02 — Opportunity: Red at 15% opacity */
-    .scene-02::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 30% 40%, rgba(237, 28, 36, 0.15) 0%, transparent 65%),
-        radial-gradient(ellipse at 75% 70%, rgba(237, 28, 36, 0.08) 0%, transparent 50%);
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      background-image: url('assets/gradient-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      pointer-events: none;
       z-index: 0;
     }
-
-    /* Scene 03 — Filter: Red → Purple blend */
-    .scene-03::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 20% 30%, rgba(237, 28, 36, 0.2) 0%, transparent 55%),
-        radial-gradient(ellipse at 70% 65%, rgba(103, 6, 239, 0.2) 0%, transparent 55%);
-      z-index: 0;
-    }
-
-    /* Scene 04 — Vision: Purple dominant */
-    .scene-04::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 50% 40%, rgba(103, 6, 239, 0.25) 0%, transparent 60%),
-        radial-gradient(ellipse at 15% 70%, rgba(103, 6, 239, 0.15) 0%, transparent 50%);
-      z-index: 0;
-    }
-
-    /* Scene 05 — Focus Map: Purple → Blue blend */
-    .scene-05::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 25% 45%, rgba(103, 6, 239, 0.2) 0%, transparent 55%),
-        radial-gradient(ellipse at 75% 55%, rgba(30, 160, 210, 0.2) 0%, transparent 55%);
-      z-index: 0;
-    }
-
-    /* Scene 06 — Artist of the Year: Blue dominant */
-    .scene-06::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 60% 35%, rgba(30, 160, 210, 0.25) 0%, transparent 60%),
-        radial-gradient(ellipse at 20% 70%, rgba(30, 160, 210, 0.15) 0%, transparent 50%);
-      z-index: 0;
-    }
-
-    /* Scene 07 — Program: Blue with purple hints */
-    .scene-07::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 40% 30%, rgba(30, 160, 210, 0.2) 0%, transparent 60%),
-        radial-gradient(ellipse at 70% 70%, rgba(103, 6, 239, 0.12) 0%, transparent 50%),
-        radial-gradient(ellipse at 15% 55%, rgba(30, 160, 210, 0.1) 0%, transparent 45%);
-      z-index: 0;
-    }
-
-    /* ============================================================
-       TYPOGRAPHY
-    ============================================================ */
-    .headline {
-      font-family: var(--font-headline);
-      font-size: clamp(48px, 8vw, 96px);
-      font-weight: 900;
-      text-transform: uppercase;
-      line-height: 0.95;
-      letter-spacing: -2px;
-    }
-
-    .subheadline {
-      font-family: var(--font-headline);
-      font-size: clamp(24px, 4vw, 44px);
-      font-weight: 700;
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-
-    .stat-number {
-      font-family: var(--font-headline);
-      font-size: clamp(48px, 6vw, 80px);
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .body-text {
-      font-size: 18px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      max-width: 680px;
-    }
-
-    .label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      color: var(--text-secondary);
-    }
-
-    /* ============================================================
-       SCROLL-TRIGGERED REVEAL ANIMATIONS
-    ============================================================ */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .reveal-delay-1 { transition-delay: 0.15s; }
-    .reveal-delay-2 { transition-delay: 0.3s; }
-    .reveal-delay-3 { transition-delay: 0.45s; }
-    .reveal-delay-4 { transition-delay: 0.6s; }
-    .reveal-delay-5 { transition-delay: 0.75s; }
 
     /* ============================================================
        FIXED LEFT-SIDE NAVIGATION
@@ -248,32 +119,30 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      z-index: 1000;
+      z-index: 5000;
     }
 
     .nav-logo {
       position: fixed;
-      top: 32px;
+      top: 28px;
       left: 32px;
-      z-index: 1001;
+      z-index: 5001;
     }
 
-    .nav-logo-img {
-      height: 24px;
+    .nav-logo img {
+      height: 22px;
       width: auto;
-      opacity: 0.8;
+      opacity: 0.7;
       transition: opacity 0.3s;
     }
 
-    .nav-logo-img:hover {
-      opacity: 1;
-    }
+    .nav-logo img:hover { opacity: 1; }
 
     .nav-track {
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
       padding-left: 6px;
     }
 
@@ -283,7 +152,7 @@
       top: 10px;
       bottom: 10px;
       width: 1px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .nav-item {
@@ -291,7 +160,6 @@
       align-items: center;
       gap: 14px;
       text-decoration: none;
-      position: relative;
       cursor: pointer;
     }
 
@@ -299,7 +167,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.2);
       transition: background 0.4s, box-shadow 0.4s, transform 0.4s;
       flex-shrink: 0;
     }
@@ -309,536 +177,44 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 2px;
-      color: rgba(255, 255, 255, 0.3);
+      color: rgba(255, 255, 255, 0.25);
       transition: color 0.4s;
       white-space: nowrap;
     }
 
-    .nav-item.active .nav-dot {
-      transform: scale(1.4);
-    }
+    .nav-item.active .nav-dot { transform: scale(1.6); }
+    .nav-item.active .nav-label { color: rgba(255, 255, 255, 0.9); }
+    .nav-item:hover .nav-label { color: rgba(255, 255, 255, 0.6); }
 
-    .nav-item.active .nav-label {
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .nav-item:hover .nav-label {
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    /* Active dot color per section */
+    /* Nav dot colors per section */
     .nav-item.active[data-section="hero"] .nav-dot,
     .nav-item.active[data-section="opportunity"] .nav-dot {
-      background: var(--ev-red);
-      box-shadow: 0 0 12px rgba(237, 28, 36, 0.5);
+      background: var(--red);
+      box-shadow: 0 0 14px rgba(229, 32, 46, 0.6);
     }
-
     .nav-item.active[data-section="filter"] .nav-dot {
-      background: #b906ef;
-      box-shadow: 0 0 12px rgba(185, 6, 239, 0.5);
+      background: var(--magenta);
+      box-shadow: 0 0 14px rgba(204, 0, 170, 0.6);
     }
-
     .nav-item.active[data-section="vision"] .nav-dot {
-      background: var(--ev-purple);
-      box-shadow: 0 0 12px rgba(103, 6, 239, 0.5);
+      background: var(--purple);
+      box-shadow: 0 0 14px rgba(123, 0, 255, 0.6);
     }
-
     .nav-item.active[data-section="focus-map"] .nav-dot {
-      background: #3c6fd8;
-      box-shadow: 0 0 12px rgba(60, 111, 216, 0.5);
+      background: #5533DD;
+      box-shadow: 0 0 14px rgba(85, 51, 221, 0.6);
     }
-
-    .nav-item.active[data-section="artist-of-the-year"] .nav-dot,
+    .nav-item.active[data-section="artist-of-the-year"] .nav-dot {
+      background: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 180, 216, 0.6);
+    }
     .nav-item.active[data-section="program"] .nav-dot {
-      background: var(--ev-blue);
-      box-shadow: 0 0 12px rgba(30, 160, 210, 0.5);
+      background: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 180, 216, 0.6);
     }
 
     /* ============================================================
-       HERO — SCENE 01
-    ============================================================ */
-    .scene-01 {
-      justify-content: center;
-      align-items: center;
-    }
-
-    .hero-title {
-      font-family: var(--font-headline);
-      font-weight: 900;
-      font-size: clamp(120px, 20vw, 280px);
-      line-height: 0.85;
-      letter-spacing: -8px;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-ev {
-      display: block;
-      color: rgba(255, 255, 255, 0.12);
-    }
-
-    .hero-100 {
-      display: block;
-      color: rgba(255, 255, 255, 0.12);
-    }
-
-    /* ============================================================
-       PLACEHOLDER SCENES (2–7)
-    ============================================================ */
-    .placeholder-content {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .placeholder-tag {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      color: rgba(255, 255, 255, 0.25);
-      font-family: var(--font-body);
-    }
-
-    .placeholder-title {
-      font-family: var(--font-headline);
-      font-size: clamp(36px, 5vw, 64px);
-      font-weight: 900;
-      text-transform: uppercase;
-      line-height: 0.95;
-      letter-spacing: -1px;
-      color: rgba(255, 255, 255, 0.08);
-    }
-
-    /* ============================================================
-       SCENE 02 — CASE STUDIES & STATS
-    ============================================================ */
-    .case-studies {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      margin-top: 56px;
-    }
-    .case-study {
-      padding: 32px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-    }
-    .case-study-brand {
-      font-family: var(--font-headline);
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      color: var(--ev-red);
-      margin-bottom: 12px;
-    }
-    .stat-number {
-      display: inline;
-    }
-    .stat-suffix {
-      display: inline;
-      font-family: var(--font-headline);
-      font-size: clamp(48px, 6vw, 80px);
-      font-weight: 900;
-      line-height: 1;
-    }
-    .stat-label {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--text-secondary);
-      margin-top: 8px;
-    }
-    .case-study-detail {
-      font-size: 15px;
-      line-height: 1.5;
-      color: var(--text-secondary);
-      margin-top: 16px;
-    }
-
-    /* ============================================================
-       SCENE 03 — THE FILTER
-    ============================================================ */
-    .filter-words {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 24px;
-    }
-    .filter-word {
-      font-family: var(--font-headline);
-      font-size: clamp(40px, 7vw, 88px);
-      font-weight: 900;
-      text-transform: uppercase;
-      line-height: 1.05;
-      letter-spacing: -2px;
-      background: linear-gradient(135deg, var(--ev-red), var(--ev-purple));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .filter-question {
-      font-size: 22px;
-      line-height: 1.5;
-      color: var(--text-primary);
-    }
-
-    /* ============================================================
-       SCENE 04 — THE VISION
-    ============================================================ */
-    .goals-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-    }
-    .goal-card {
-      padding: 28px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-    }
-    .goal-text {
-      font-family: var(--font-headline);
-      font-size: 22px;
-      font-weight: 700;
-      margin-top: 12px;
-      line-height: 1.3;
-    }
-    .vision-mantra {
-      font-size: 20px;
-      line-height: 1.5;
-      color: var(--text-secondary);
-      text-align: center;
-    }
-    .vision-mantra strong {
-      color: var(--text-primary);
-    }
-    .word-clouds {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-    .word-cloud {
-      padding: 24px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-    }
-    .cloud-words {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .cloud-word {
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
-      transition: opacity 0.6s, transform 0.6s;
-    }
-    .word-cloud-gap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .gap-arrow {
-      font-size: 32px;
-      color: rgba(255, 255, 255, 0.2);
-    }
-
-    /* ============================================================
-       SCENE 05 — FOCUS MAP
-    ============================================================ */
-    .focus-map {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      width: 100%;
-    }
-    .focus-layer {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 24px;
-    }
-    .layer-header {
-      margin-bottom: 16px;
-    }
-    .layer-type {
-      font-family: var(--font-headline);
-      font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      color: var(--ev-purple);
-    }
-    .layer-items {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .focus-item {
-      padding: 10px 20px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: border-color 0.3s, color 0.3s;
-    }
-    .focus-item.highlight {
-      border-color: rgba(103, 6, 239, 0.3);
-      color: var(--text-primary);
-    }
-    .focus-bridge {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 0 24px;
-    }
-    .bridge-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(103, 6, 239, 0.3), transparent);
-    }
-    .bridge-label {
-      font-family: var(--font-headline);
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      color: var(--ev-purple);
-    }
-
-    /* ── Scene 06: Artist of the Year ── */
-    .scene-06 {
-      height: auto;
-      padding-top: 120px;
-      padding-bottom: 120px;
-    }
-    .aoty-badge {
-      display: inline-block;
-      padding: 10px 24px;
-      border: 2px solid var(--ev-blue);
-      border-radius: 4px;
-      font-family: var(--font-headline);
-      font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      color: var(--ev-blue);
-    }
-    .filter-check {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .filter-check-item {
-      font-size: 15px;
-      line-height: 1.5;
-    }
-    .filter-check-label {
-      font-weight: 700;
-      color: var(--ev-blue);
-    }
-    .filter-check-text {
-      color: var(--text-secondary);
-    }
-    .aoty-pipeline {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .pipeline-step {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 20px;
-      background: rgba(30, 160, 210, 0.08);
-      border: 1px solid rgba(30, 160, 210, 0.2);
-      border-radius: 8px;
-    }
-    .pipeline-num {
-      font-family: var(--font-headline);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ev-blue);
-      opacity: 0.6;
-    }
-    .pipeline-text {
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    .pipeline-arrow {
-      color: rgba(255, 255, 255, 0.2);
-      font-size: 18px;
-    }
-
-    /* ── Scene 07: The Program ── */
-    .scene-07 {
-      height: auto;
-      padding-top: 120px;
-      padding-bottom: 120px;
-    }
-    .timeline {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      position: relative;
-    }
-    .timeline::before {
-      content: '';
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--ev-red), var(--ev-purple), var(--ev-blue));
-      opacity: 0.3;
-    }
-    .timeline-phase {
-      position: relative;
-      padding-top: 40px;
-    }
-    .timeline-marker {
-      position: absolute;
-      top: 6px;
-      left: 0;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--ev-blue);
-      border: 3px solid var(--bg-base);
-      box-shadow: 0 0 12px rgba(30, 160, 210, 0.4);
-    }
-    .timeline-period {
-      font-family: var(--font-headline);
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      color: var(--ev-blue);
-    }
-    .timeline-title {
-      font-family: var(--font-headline);
-      font-size: 20px;
-      font-weight: 900;
-      text-transform: uppercase;
-      margin-top: 8px;
-      line-height: 1.2;
-    }
-    .timeline-desc {
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      margin-top: 12px;
-    }
-    .tiers-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-    }
-    .tier {
-      padding: 20px 16px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 8px;
-      text-align: center;
-    }
-    .tier-level {
-      font-family: var(--font-headline);
-      font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-    }
-    .tier-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-    .ownership-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-    .ownership-col {
-      padding: 28px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-    }
-    .ownership-mixternal {
-      background: rgba(103, 6, 239, 0.04);
-      border-color: rgba(103, 6, 239, 0.2);
-    }
-    .ownership-header {
-      font-family: var(--font-headline);
-      font-size: 20px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      margin-bottom: 20px;
-    }
-    .ownership-items {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-    .ownership-lead {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-    .ownership-num {
-      color: var(--text-secondary);
-      margin-right: 4px;
-    }
-    .ownership-details {
-      list-style: none;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .ownership-details li {
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--text-secondary);
-      padding-left: 16px;
-      position: relative;
-    }
-    .ownership-details li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 8px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-    }
-    .ownership-external {
-      border-color: rgba(237, 28, 36, 0.15);
-    }
-
-    /* ============================================================
-       FOOTER BRANDING
+       FOOTER
     ============================================================ */
     .site-footer {
       position: fixed;
@@ -847,50 +223,947 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      z-index: 1000;
+      z-index: 5000;
     }
     .footer-text {
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 2px;
-      color: rgba(255, 255, 255, 0.25);
+      color: rgba(255, 255, 255, 0.2);
     }
 
     /* ============================================================
-       RESPONSIVE BREAKPOINTS
+       REVEAL ANIMATIONS
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+    .reveal-delay-4 { transition-delay: 0.48s; }
+    .reveal-delay-5 { transition-delay: 0.6s; }
+    .reveal-delay-6 { transition-delay: 0.72s; }
+
+    /* ============================================================
+       TYPOGRAPHY
+    ============================================================ */
+    .label {
+      font-family: var(--font-body);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--text-muted);
+    }
+
+    .headline {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(48px, 8vw, 96px);
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -2px;
+    }
+
+    .subheadline {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(24px, 4vw, 44px);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .body-text {
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 700px;
+    }
+
+    /* ============================================================
+       3D DESIGN ELEMENTS — ORB & RINGS
+    ============================================================ */
+    .floating-orb {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-orb img,
+    .floating-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .floating-ring {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-25px) rotate(3deg); }
+    }
+
+    @keyframes float-drift {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      33% { transform: translateY(-15px) rotate(-2deg); }
+      66% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       SCENE 01 — HERO
+    ============================================================ */
+    .scene-01 {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scene-01 .scene-bg {
+      opacity: 0.85;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-orb {
+      width: clamp(200px, 30vw, 500px);
+      right: 5%;
+      top: 10%;
+      opacity: 0.5;
+      animation: float-slow 10s ease-in-out infinite;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(140px, 22vw, 360px);
+      line-height: 0.82;
+      letter-spacing: -8px;
+      text-align: center;
+      position: relative;
+      z-index: 3;
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow:
+        0 0 80px rgba(123, 0, 255, 0.3),
+        0 0 160px rgba(204, 0, 170, 0.15);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(14px, 2vw, 24px);
+      letter-spacing: 12px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-top: 40px;
+      color: rgba(255, 255, 255, 0.5);
+      position: relative;
+      z-index: 3;
+    }
+
+    /* ============================================================
+       SCENE 02 — THE OPPORTUNITY
+    ============================================================ */
+    .scene-02 .scene-bg {
+      opacity: 0.15;
+      transform: translate(-30%, -20%) scale(1.5);
+    }
+
+    .scene-02 .floating-ring {
+      width: clamp(100px, 15vw, 220px);
+      right: 8%;
+      bottom: 15%;
+      opacity: 0.35;
+      animation: float-drift 12s ease-in-out infinite;
+    }
+
+    .case-studies {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 56px;
+    }
+
+    .case-study {
+      padding: 36px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .case-study-brand {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(56px, 7vw, 88px);
+      line-height: 1;
+      display: inline;
+    }
+
+    .stat-suffix {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(56px, 7vw, 88px);
+      line-height: 1;
+      display: inline;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .case-study-detail {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-top: 16px;
+    }
+
+    /* ============================================================
+       SCENE 03 — THE FILTER
+    ============================================================ */
+    .scene-03 .scene-bg {
+      opacity: 0.12;
+      transform: translate(20%, -10%) scale(1.3) hue-rotate(-15deg);
+    }
+
+    .filter-words {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 24px;
+    }
+
+    .filter-word {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(48px, 8vw, 100px);
+      text-transform: uppercase;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, var(--red), var(--magenta), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .filter-question {
+      font-family: var(--font-body);
+      font-size: 22px;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+
+    /* ============================================================
+       SCENE 04 — THE VISION (with Word Cloud)
+    ============================================================ */
+    .scene-04 {
+      height: auto;
+      min-height: auto;
+    }
+
+    .scene-04 .scene-bg {
+      opacity: 0.1;
+      transform: translate(-10%, 10%) scale(1.4) hue-rotate(20deg);
+    }
+
+    .goals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .goal-card {
+      padding: 32px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .goal-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      margin-top: 12px;
+      line-height: 1.3;
+    }
+
+    .vision-mantra {
+      font-family: var(--font-body);
+      font-size: 20px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .vision-mantra strong { color: var(--text-primary); }
+
+    /* --- Word Cloud --- */
+    .word-cloud-section {
+      position: relative;
+      width: 100%;
+      height: clamp(400px, 55vh, 600px);
+      margin-top: 48px;
+    }
+
+    .word-map-container {
+      position: absolute;
+      inset: 0;
+      display: flex;
+    }
+
+    .word-half {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .word-divider {
+      position: absolute;
+      left: 50%; top: 8%; bottom: 8%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.1) 30%, rgba(255,255,255,0.1) 70%, transparent);
+      z-index: 5;
+    }
+
+    .half-label {
+      position: absolute;
+      top: 4%;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(11px, 1vw, 14px);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+
+    .half-label--left { left: 8%; color: var(--red); }
+    .half-label--right { left: 8%; color: var(--purple); }
+
+    .half-subtitle {
+      position: absolute;
+      top: 10%;
+      font-family: var(--font-body);
+      font-size: clamp(10px, 0.8vw, 13px);
+      color: var(--text-muted);
+      font-style: italic;
+      z-index: 10;
+    }
+
+    .half-subtitle--left { left: 8%; }
+    .half-subtitle--right { left: 8%; }
+
+    .cloud-word {
+      position: absolute;
+      font-family: var(--font-display);
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: default;
+      opacity: 0;
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .cloud-word:hover {
+      transform: scale(1.15) !important;
+      text-shadow: 0 0 30px currentColor;
+    }
+
+    .cloud-word.visible {
+      animation: word-fade-in 0.8s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes word-fade-in {
+      from { opacity: 0; filter: blur(8px); transform: scale(0.9); }
+      to { opacity: var(--word-opacity, 1); filter: blur(0); transform: scale(1); }
+    }
+
+    .cloud-word--hero.visible {
+      animation: word-fade-in 0.8s var(--ease-out-expo) forwards, gentle-float 8s ease-in-out 1.5s infinite;
+    }
+
+    @keyframes gentle-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .insight-bar {
+      position: relative;
+      margin-top: 24px;
+      background: rgba(20, 20, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: clamp(12px, 1.5vw, 20px) clamp(16px, 2vw, 28px);
+      font-family: var(--font-body);
+      font-size: clamp(13px, 1vw, 16px);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      border-radius: 8px;
+    }
+
+    .insight-bar strong { color: var(--text-primary); }
+    .insight-bar .gap-label {
+      color: var(--red);
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       SCENE 05 — FOCUS MAP (Concentric Ring System)
+    ============================================================ */
+    .scene-05 {
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    .scene-05 .scene-bg {
+      opacity: 0.08;
+      transform: scale(1.3) hue-rotate(30deg);
+    }
+
+    /* Grid texture overlay */
+    .scene-05::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .focus-map-header {
+      position: absolute;
+      top: clamp(24px, 4vh, 48px);
+      left: clamp(24px, 4vw, 60px);
+      z-index: 10;
+    }
+
+    .focus-map-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--text-primary) 60%, var(--text-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-top: 8px;
+    }
+
+    .ring-system {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(80vh, 65vw);
+      height: min(80vh, 65vw);
+      z-index: 2;
+    }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .ring--outer {
+      width: 95%; height: 95%;
+      border: 1px solid rgba(0, 180, 216, 0.12);
+      background: radial-gradient(circle, transparent 65%, rgba(0, 180, 216, 0.03) 100%);
+      animation: ring-breathe-outer 6s ease-in-out infinite;
+    }
+
+    .ring--mid {
+      width: 68%; height: 68%;
+      border: 1px solid rgba(229, 32, 46, 0.2);
+      background: radial-gradient(circle, transparent 50%, rgba(229, 32, 46, 0.04) 100%);
+      animation: ring-breathe-mid 5s ease-in-out infinite 0.5s;
+    }
+
+    .ring--inner {
+      width: 42%; height: 42%;
+      border: 1px solid rgba(123, 0, 255, 0.25);
+      background: radial-gradient(circle, transparent 40%, rgba(123, 0, 255, 0.05) 100%);
+      animation: ring-breathe-inner 4s ease-in-out infinite 1s;
+    }
+
+    .ring--core {
+      width: 20%; height: 20%;
+      background: radial-gradient(circle, rgba(123, 0, 255, 0.4) 0%, rgba(204, 0, 170, 0.2) 50%, transparent 100%);
+      border: 2px solid rgba(123, 0, 255, 0.6);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow:
+        0 0 40px rgba(123, 0, 255, 0.3),
+        0 0 80px rgba(123, 0, 255, 0.15),
+        inset 0 0 30px rgba(123, 0, 255, 0.2);
+      animation: core-pulse 3s ease-in-out infinite;
+    }
+
+    .ring--core span {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(9px, 1.3vw, 16px);
+      text-align: center;
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      text-shadow: 0 0 20px rgba(123, 0, 255, 0.5);
+    }
+
+    @keyframes ring-breathe-outer {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      50% { transform: translate(-50%, -50%) scale(1.015); opacity: 0.85; }
+    }
+    @keyframes ring-breathe-mid {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      50% { transform: translate(-50%, -50%) scale(1.02); opacity: 0.9; }
+    }
+    @keyframes ring-breathe-inner {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      50% { transform: translate(-50%, -50%) scale(1.025); opacity: 0.9; }
+    }
+    @keyframes core-pulse {
+      0%, 100% {
+        box-shadow: 0 0 40px rgba(123,0,255,0.3), 0 0 80px rgba(123,0,255,0.15), inset 0 0 30px rgba(123,0,255,0.2);
+      }
+      50% {
+        box-shadow: 0 0 60px rgba(123,0,255,0.5), 0 0 120px rgba(123,0,255,0.25), inset 0 0 40px rgba(123,0,255,0.3);
+      }
+    }
+
+    /* Activity labels */
+    .act-label {
+      position: absolute;
+      background: rgba(20, 20, 20, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: clamp(4px, 0.5vw, 8px) clamp(8px, 0.8vw, 14px);
+      font-family: var(--font-body);
+      font-size: clamp(9px, 0.85vw, 13px);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      cursor: default;
+      transition: all 0.4s var(--ease-out-expo);
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      opacity: 0;
+    }
+
+    .act-label.visible {
+      animation: label-appear 0.7s var(--ease-out-expo) forwards;
+    }
+
+    .act-label:hover {
+      transform: translate(-50%, -50%) scale(1.12);
+      background: rgba(30, 30, 30, 0.95);
+      z-index: 20;
+    }
+
+    .act-label--story { border-color: rgba(123, 0, 255, 0.3); color: var(--text-primary); }
+    .act-label--story:hover { border-color: var(--purple); box-shadow: 0 0 20px rgba(123,0,255,0.25); }
+    .act-label--experience { border-color: rgba(229, 32, 46, 0.3); color: var(--red); }
+    .act-label--experience:hover { border-color: var(--red); box-shadow: 0 0 20px rgba(229,32,46,0.25); }
+    .act-label--product { border-color: rgba(0, 180, 216, 0.3); color: var(--cyan); }
+    .act-label--product:hover { border-color: var(--cyan); box-shadow: 0 0 20px rgba(0,180,216,0.25); }
+
+    @keyframes label-appear {
+      from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); filter: blur(4px); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+    }
+
+    /* Axis poles */
+    .axis-pole {
+      position: absolute;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(14px, 1.8vw, 22px);
+      letter-spacing: 0.1em;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.8s var(--ease-out-expo);
+    }
+    .axis-pole.visible { opacity: 1; }
+
+    .axis-pole::after {
+      content: '';
+      position: absolute;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.15), transparent);
+    }
+
+    .axis-pole--moments { top: 18%; left: 6%; color: var(--text-secondary); }
+    .axis-pole--moments::after { top: 50%; left: 110%; width: clamp(16px, 4vw, 60px); }
+    .axis-pole--future { top: 50%; right: 4%; color: var(--text-primary); }
+    .axis-pole--future::after { top: 50%; right: 110%; width: clamp(16px, 4vw, 60px); background: linear-gradient(270deg, rgba(255,255,255,0.15), transparent); }
+    .axis-pole--heritage { bottom: 10%; left: 5%; color: var(--text-muted); }
+    .axis-pole--heritage::after { top: 50%; left: 110%; width: clamp(16px, 3vw, 40px); }
+
+    /* Legend */
+    .focus-legend {
+      position: absolute;
+      top: clamp(24px, 4vh, 48px);
+      right: clamp(24px, 4vw, 60px);
+      z-index: 10;
+    }
+
+    .focus-legend .legend-title {
+      font-family: var(--font-body);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       SCENE 06 — ARTIST OF THE YEAR
+    ============================================================ */
+    .scene-06 {
+      height: auto;
+      min-height: auto;
+    }
+
+    .scene-06 .scene-bg {
+      opacity: 0.1;
+      transform: translate(15%, -15%) scale(1.5) hue-rotate(40deg);
+    }
+
+    .scene-06 .floating-orb {
+      width: clamp(120px, 18vw, 280px);
+      right: -3%;
+      top: 20%;
+      opacity: 0.3;
+      animation: float-slow 14s ease-in-out infinite;
+    }
+
+    .aoty-badge {
+      display: inline-block;
+      padding: 12px 28px;
+      border: 2px solid var(--cyan);
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--cyan);
+    }
+
+    .filter-check {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-check-item { font-size: 16px; line-height: 1.5; }
+    .filter-check-label { font-weight: 700; color: var(--cyan); }
+    .filter-check-text { color: var(--text-secondary); }
+
+    .aoty-pipeline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pipeline-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      background: rgba(0, 180, 216, 0.06);
+      border: 1px solid rgba(0, 180, 216, 0.2);
+      border-radius: 8px;
+      backdrop-filter: blur(4px);
+    }
+
+    .pipeline-num {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan);
+      opacity: 0.6;
+    }
+
+    .pipeline-text {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .pipeline-arrow {
+      color: rgba(255, 255, 255, 0.15);
+      font-size: 18px;
+    }
+
+    /* ============================================================
+       SCENE 07 — THE PROGRAM
+    ============================================================ */
+    .scene-07 {
+      height: auto;
+      min-height: auto;
+    }
+
+    .scene-07 .scene-bg {
+      opacity: 0.08;
+      transform: translate(-20%, 0%) scale(1.4) hue-rotate(50deg);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red), var(--purple), var(--cyan));
+      opacity: 0.4;
+    }
+
+    .timeline-phase {
+      position: relative;
+      padding-top: 40px;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      top: 6px; left: 0;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 3px solid var(--bg-primary);
+      box-shadow: 0 0 14px rgba(0, 180, 216, 0.5);
+    }
+
+    .timeline-period {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--cyan);
+    }
+
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-top: 8px;
+      line-height: 1.2;
+    }
+
+    .timeline-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-top: 12px;
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .tier {
+      padding: 22px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .tier-level {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .tier-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .ownership-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .ownership-col {
+      padding: 32px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .ownership-external { border-color: rgba(229, 32, 46, 0.15); }
+    .ownership-mixternal {
+      background: rgba(123, 0, 255, 0.04);
+      border-color: rgba(123, 0, 255, 0.2);
+    }
+
+    .ownership-header {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    .ownership-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .ownership-lead {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ownership-num { color: var(--text-secondary); margin-right: 4px; }
+
+    .ownership-details {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ownership-details li {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .ownership-details li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ============================================================
+       RESPONSIVE
     ============================================================ */
     @media (max-width: 1024px) {
-      .scene { padding: 60px 60px 60px 80px; }
+      .scene { padding: 80px 48px 80px 80px; }
       .case-studies { grid-template-columns: 1fr; }
       .goals-grid { grid-template-columns: 1fr; }
-      .word-clouds { grid-template-columns: 1fr; }
-      .word-cloud-gap { transform: rotate(90deg); }
       .timeline { grid-template-columns: 1fr; }
       .timeline::before { display: none; }
       .tiers-grid { grid-template-columns: repeat(3, 1fr); }
-      .aoty-pipeline { justify-content: center; }
       .ownership-grid { grid-template-columns: 1fr; }
+      .aoty-pipeline { justify-content: center; }
+      .word-cloud-section { height: clamp(350px, 50vh, 500px); }
     }
 
     @media (max-width: 768px) {
       .side-nav { display: none; }
-      .scene { padding: 48px 24px; }
+      .scene { padding: 60px 24px; }
       .tiers-grid { grid-template-columns: 1fr 1fr; }
       .pipeline-arrow { display: none; }
       .aoty-pipeline { flex-direction: column; align-items: stretch; }
       .pipeline-step { justify-content: center; }
+      .ring-system { width: 90vw; height: 90vw; }
+      .focus-legend { display: none; }
+      .hero-title { letter-spacing: -4px; }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- ============================================================
-       FIXED LEFT-SIDE NAVIGATION
-  ============================================================ -->
+  <!-- Gradient top bar -->
+  <div class="gradient-bar"></div>
+
+  <!-- Fixed left-side navigation -->
   <nav class="side-nav" id="sideNav">
     <a href="/" class="nav-logo">
-      <img src="assets/ev-logo-white.svg" alt="Electro-Voice" class="nav-logo-img">
+      <img src="assets/ev-logo-white.svg" alt="Electro-Voice">
     </a>
     <div class="nav-track">
       <div class="nav-line"></div>
@@ -925,15 +1198,25 @@
     </div>
   </nav>
 
+  <!-- Fixed footer -->
+  <footer class="site-footer">
+    <img src="assets/ev-logo-white.svg" alt="Electro-Voice" style="height: 18px; opacity: 0.35;">
+    <span class="footer-text">EV100 Centennial Program — Confidential</span>
+  </footer>
+
   <!-- ============================================================
        SCENE 01 — HERO
   ============================================================ -->
   <section class="scene scene-01" id="hero">
-    <div class="scene-content">
-      <div class="hero-title">
-        <span class="hero-ev">EV</span>
-        <span class="hero-100">100</span>
+    <div class="scene-bg"></div>
+    <div class="floating-orb hero-orb">
+      <img src="assets/orb-purple.png" alt="">
+    </div>
+    <div class="scene-content" style="text-align: center;">
+      <div class="hero-title reveal">
+        <span>EV</span><span>100</span>
       </div>
+      <div class="hero-subtitle reveal reveal-delay-2">The Centennial Program</div>
     </div>
   </section>
 
@@ -941,6 +1224,10 @@
        SCENE 02 — THE OPPORTUNITY
   ============================================================ -->
   <section class="scene scene-02" id="opportunity">
+    <div class="scene-bg"></div>
+    <div class="floating-ring" style="width: clamp(100px, 15vw, 220px); right: 8%; bottom: 15%; opacity: 0.35; animation: float-drift 12s ease-in-out infinite;">
+      <img src="assets/ring-red.png" alt="">
+    </div>
     <div class="scene-content">
       <p class="label reveal">The Opportunity</p>
       <h2 class="headline reveal reveal-delay-1" style="margin-top: 16px;">THIS ISN'T A BIRTHDAY.<br>IT'S AN OPPORTUNITY.</h2>
@@ -948,22 +1235,22 @@
         Centennials celebrate the company. But nobody outside the company cares.<br><br>
         The brands that won their centennials did the opposite — they made it about the people.
       </p>
-      <div class="case-studies reveal reveal-delay-3" style="margin-top: 56px;">
+
+      <div class="case-studies reveal reveal-delay-3">
         <div class="case-study">
           <div class="case-study-brand">OREO 100</div>
-          <div class="stat-number" data-count="433">0</div>
-          <div class="stat-suffix">M</div>
+          <span class="stat-number" data-count="433">0</span><span class="stat-suffix">M</span>
           <div class="stat-label">earned impressions</div>
-          <p class="case-study-detail">100 days of real-time creative → more than any paid campaign in brand history.</p>
+          <p class="case-study-detail">100 days of real-time creative — more than any paid campaign in brand history.</p>
         </div>
         <div class="case-study">
           <div class="case-study-brand">HARLEY-DAVIDSON 100</div>
-          <div class="stat-number" data-count="250">0</div>
-          <div class="stat-suffix">,000</div>
+          <span class="stat-number" data-count="250">0</span><span class="stat-suffix">,000</span>
           <div class="stat-label">riders given the stage</div>
           <p class="case-study-detail">A rally the company didn't headline — the community did.</p>
         </div>
       </div>
+
       <p class="body-text reveal reveal-delay-4" style="margin-top: 48px; font-style: italic; color: var(--text-primary);">
         EV100 is the moment Electro-Voice earns cultural relevance, floods the market with content, and becomes top-of-mind for the next generation.
       </p>
@@ -974,6 +1261,7 @@
        SCENE 03 — THE FILTER
   ============================================================ -->
   <section class="scene scene-03" id="filter">
+    <div class="scene-bg"></div>
     <div class="scene-content">
       <p class="label reveal">The Creative Filter</p>
       <div class="filter-words">
@@ -984,7 +1272,7 @@
       <p class="body-text reveal reveal-delay-5" style="margin-top: 48px;">
         These are the three tests for every decision in the program. Every activation, every piece of content, every partnership gets measured against them.
       </p>
-      <p class="filter-question reveal reveal-delay-5" style="margin-top: 32px;">
+      <p class="filter-question reveal reveal-delay-6" style="margin-top: 32px;">
         <em>Does this story center a creator — or does it center us?</em><br>
         <span style="color: var(--text-secondary);">If it centers us, it goes back.</span>
       </p>
@@ -992,19 +1280,20 @@
   </section>
 
   <!-- ============================================================
-       SCENE 04 — THE VISION
+       SCENE 04 — THE VISION (with Word Cloud)
   ============================================================ -->
-  <section class="scene scene-04" id="vision">
+  <section class="scene scene-04" id="vision" style="padding-top: 120px; padding-bottom: 80px;">
+    <div class="scene-bg"></div>
     <div class="scene-content">
       <h2 class="headline reveal" style="font-size: clamp(36px, 5vw, 64px);">EV100</h2>
 
       <div class="goals-grid reveal reveal-delay-1" style="margin-top: 40px;">
         <div class="goal-card">
-          <div class="label" style="color: var(--ev-red);">External Goal</div>
+          <div class="label" style="color: var(--red);">External Goal</div>
           <p class="goal-text">Become THE Top-of-Mind audio brand in 2027</p>
         </div>
         <div class="goal-card">
-          <div class="label" style="color: var(--ev-purple);">Internal Goal</div>
+          <div class="label" style="color: var(--purple);">Internal Goal</div>
           <p class="goal-text">Close one chapter, start a new one</p>
         </div>
       </div>
@@ -1014,78 +1303,126 @@
         <strong>It is all about living in the Moment.</strong>
       </p>
 
-      <div class="word-clouds reveal reveal-delay-3" style="margin-top: 48px;">
-        <div class="word-cloud">
-          <div class="label" style="margin-bottom: 16px;">What We Say</div>
-          <div class="cloud-words" id="cloudWeSay"></div>
-        </div>
-        <div class="word-cloud-gap">
-          <div class="gap-arrow">→</div>
-        </div>
-        <div class="word-cloud">
-          <div class="label" style="margin-bottom: 16px;">What They Feel</div>
-          <div class="cloud-words" id="cloudTheyFeel"></div>
+      <!-- WORD CLOUD — Spatially positioned, ported from Focus Map Interactive -->
+      <div class="word-cloud-section reveal reveal-delay-3" id="wordCloudSection">
+        <div class="word-map-container">
+          <!-- LEFT: What We Say -->
+          <div class="word-half">
+            <div class="half-label half-label--left">What We Say</div>
+            <div class="half-subtitle half-subtitle--left">Internal language — how we talk about the centennial</div>
+
+            <span class="cloud-word cloud-word--hero" style="top: 32%; left: 18%; font-size: clamp(1.8rem, 5vw, 3.5rem); color: var(--text-primary); --word-opacity: 1;" data-delay="0.5">FUTURE</span>
+            <span class="cloud-word" style="top: 28%; left: 8%; font-size: clamp(0.9rem, 2.2vw, 1.5rem); color: var(--text-secondary); --word-opacity: 0.85;" data-delay="0.6">BRAND</span>
+            <span class="cloud-word" style="top: 25%; left: 42%; font-size: clamp(0.55rem, 1.2vw, 0.85rem); color: var(--text-muted); --word-opacity: 0.6;" data-delay="0.65">CREATORS</span>
+            <span class="cloud-word" style="top: 48%; left: 8%; font-size: clamp(0.6rem, 1.1vw, 0.8rem); color: var(--text-muted); --word-opacity: 0.55;" data-delay="0.7">CONTENT</span>
+            <span class="cloud-word" style="top: 56%; left: 7%; font-size: clamp(0.55rem, 1vw, 0.75rem); color: var(--text-muted); --word-opacity: 0.45;" data-delay="0.75">MUSIC</span>
+            <span class="cloud-word" style="top: 56%; left: 20%; font-size: clamp(0.5rem, 0.9vw, 0.7rem); color: var(--text-muted); --word-opacity: 0.4;" data-delay="0.8">SOCIAL</span>
+            <span class="cloud-word" style="top: 46%; left: 55%; font-size: clamp(0.55rem, 1vw, 0.75rem); color: var(--text-muted); --word-opacity: 0.5;" data-delay="0.85">HISTORY</span>
+            <span class="cloud-word" style="top: 52%; left: 32%; font-size: clamp(0.9rem, 2vw, 1.4rem); color: var(--text-secondary); --word-opacity: 0.8;" data-delay="0.9">ARTISTS</span>
+            <span class="cloud-word" style="top: 62%; left: 15%; font-size: clamp(0.8rem, 1.8vw, 1.2rem); color: var(--text-secondary); --word-opacity: 0.7;" data-delay="0.95">HERITAGE</span>
+            <span class="cloud-word" style="top: 63%; left: 45%; font-size: clamp(0.85rem, 1.9vw, 1.3rem); color: var(--text-secondary); --word-opacity: 0.75;" data-delay="1.0">MOMENTS</span>
+            <span class="cloud-word" style="top: 44%; left: 35%; font-size: clamp(0.5rem, 0.85vw, 0.65rem); color: var(--text-muted); --word-opacity: 0.4;" data-delay="1.05">PRODUCT</span>
+            <span class="cloud-word" style="top: 72%; left: 8%; font-size: clamp(0.5rem, 0.8vw, 0.6rem); color: var(--text-muted); --word-opacity: 0.35;" data-delay="1.1">AMPLIFY</span>
+            <span class="cloud-word" style="top: 72%; left: 38%; font-size: clamp(0.55rem, 0.95vw, 0.7rem); color: var(--text-muted); --word-opacity: 0.45;" data-delay="1.15">CENTENNIAL</span>
+            <span class="cloud-word" style="top: 78%; left: 12%; font-size: clamp(0.5rem, 0.8vw, 0.6rem); color: var(--text-muted); --word-opacity: 0.35;" data-delay="1.2">CAMPAIGN</span>
+            <span class="cloud-word" style="top: 72%; left: 58%; font-size: clamp(0.6rem, 1.1vw, 0.8rem); color: var(--text-secondary); --word-opacity: 0.6;" data-delay="1.25">NEXT GEN</span>
+            <span class="cloud-word" style="top: 78%; left: 35%; font-size: clamp(0.5rem, 0.8vw, 0.6rem); color: var(--text-muted); --word-opacity: 0.35;" data-delay="1.3">COMMUNITY</span>
+            <span class="cloud-word" style="top: 80%; left: 55%; font-size: clamp(0.45rem, 0.7vw, 0.55rem); color: var(--text-muted); --word-opacity: 0.3;" data-delay="1.35">STORYTELLING</span>
+          </div>
+
+          <!-- Divider -->
+          <div class="word-divider"></div>
+
+          <!-- RIGHT: What They Feel -->
+          <div class="word-half">
+            <div class="half-label half-label--right">What They Feel</div>
+            <div class="half-subtitle half-subtitle--right">Audience perception — what the centennial should evoke</div>
+
+            <span class="cloud-word cloud-word--hero" style="top: 34%; left: 18%; font-size: clamp(1.8rem, 5vw, 3.5rem); color: var(--text-primary); --word-opacity: 1;" data-delay="0.55">TRUST</span>
+            <span class="cloud-word" style="top: 30%; left: 55%; font-size: clamp(0.9rem, 2.2vw, 1.5rem); color: var(--text-secondary); --word-opacity: 0.85;" data-delay="0.63">MEANING</span>
+            <span class="cloud-word" style="top: 24%; left: 42%; font-size: clamp(0.7rem, 1.5vw, 1rem); color: var(--text-secondary); --word-opacity: 0.7;" data-delay="0.68">BELONGING</span>
+            <span class="cloud-word" style="top: 50%; left: 40%; font-size: clamp(0.85rem, 1.9vw, 1.3rem); color: var(--text-secondary); --word-opacity: 0.75;" data-delay="0.73">FUTURE</span>
+            <span class="cloud-word" style="top: 26%; left: 18%; font-size: clamp(0.7rem, 1.5vw, 1rem); color: var(--text-secondary); --word-opacity: 0.65;" data-delay="0.78">BRAND</span>
+            <span class="cloud-word" style="top: 24%; left: 65%; font-size: clamp(0.7rem, 1.4vw, 0.95rem); color: var(--text-secondary); --word-opacity: 0.65;" data-delay="0.83">RESPECT</span>
+            <span class="cloud-word" style="top: 58%; left: 42%; font-size: clamp(0.65rem, 1.3vw, 0.9rem); color: var(--text-muted); --word-opacity: 0.55;" data-delay="0.88">COMMUNITY</span>
+            <span class="cloud-word" style="top: 56%; left: 68%; font-size: clamp(0.5rem, 0.9vw, 0.68rem); color: var(--text-muted); --word-opacity: 0.4;" data-delay="0.93">EXPERIENCE</span>
+            <span class="cloud-word" style="top: 52%; left: 10%; font-size: clamp(0.7rem, 1.5vw, 1rem); color: var(--text-secondary); --word-opacity: 0.65;" data-delay="0.98">MUSIC</span>
+            <span class="cloud-word" style="top: 62%; left: 8%; font-size: clamp(0.5rem, 0.9vw, 0.68rem); color: var(--text-muted); --word-opacity: 0.4;" data-delay="1.03">ENGINEERING</span>
+            <span class="cloud-word" style="top: 22%; left: 35%; font-size: clamp(0.5rem, 0.85vw, 0.65rem); color: var(--text-muted); --word-opacity: 0.4;" data-delay="1.08">PRODUCT</span>
+            <span class="cloud-word" style="top: 66%; left: 42%; font-size: clamp(0.65rem, 1.3vw, 0.9rem); color: var(--text-secondary); --word-opacity: 0.6;" data-delay="1.13">HERITAGE</span>
+            <span class="cloud-word" style="top: 66%; left: 68%; font-size: clamp(0.5rem, 0.85vw, 0.65rem); color: var(--text-muted); --word-opacity: 0.4;" data-delay="1.18">EVENTS</span>
+            <span class="cloud-word" style="top: 74%; left: 8%; font-size: clamp(0.45rem, 0.75vw, 0.58rem); color: var(--text-muted); --word-opacity: 0.35;" data-delay="1.23">CELEBRATION</span>
+            <span class="cloud-word" style="top: 70%; left: 20%; font-size: clamp(0.5rem, 0.85vw, 0.65rem); color: var(--text-muted); --word-opacity: 0.4;" data-delay="1.28">HISTORY</span>
+            <span class="cloud-word" style="top: 74%; left: 62%; font-size: clamp(0.5rem, 0.85vw, 0.65rem); color: var(--text-muted); --word-opacity: 0.4;" data-delay="1.33">PAST</span>
+            <span class="cloud-word" style="top: 76%; left: 25%; font-size: clamp(0.6rem, 1.1vw, 0.8rem); color: var(--text-secondary); --word-opacity: 0.55;" data-delay="1.38">INNOVATION</span>
+            <span class="cloud-word" style="top: 76%; left: 52%; font-size: clamp(0.6rem, 1.1vw, 0.8rem); color: var(--text-secondary); --word-opacity: 0.55;" data-delay="1.43">PASSION</span>
+            <span class="cloud-word" style="top: 18%; left: 12%; font-size: clamp(0.55rem, 1vw, 0.72rem); color: var(--text-muted); --word-opacity: 0.45;" data-delay="1.48">CRAFT</span>
+          </div>
         </div>
       </div>
 
-      <p class="body-text reveal reveal-delay-4" style="margin-top: 40px; font-size: 15px;">
-        <strong style="color: var(--text-primary);">The gap:</strong> We talk about content, campaigns, and product. They care about trust, belonging, and meaning. EV100 bridges this by centering human stories — not corporate milestones.
-      </p>
+      <!-- Insight bar -->
+      <div class="insight-bar reveal reveal-delay-4">
+        <span class="gap-label">The gap:</span>
+        We talk about <strong>content, campaigns, and product.</strong>
+        They care about <strong>trust, belonging, and meaning.</strong>
+        EV100 bridges this by centering human stories — not corporate milestones.
+      </div>
     </div>
   </section>
 
   <!-- ============================================================
-       SCENE 05 — FOCUS MAP
+       SCENE 05 — FOCUS MAP (Concentric Ring System)
   ============================================================ -->
   <section class="scene scene-05" id="focus-map">
-    <div class="scene-content">
-      <p class="label reveal">Program Architecture</p>
-      <h2 class="subheadline reveal reveal-delay-1" style="margin-top: 16px;">FOCUS MAP</h2>
+    <div class="scene-bg"></div>
 
-      <div class="focus-map reveal reveal-delay-2" style="margin-top: 48px;">
-        <div class="focus-layer">
-          <div class="layer-header">
-            <span class="layer-type">Story</span>
-          </div>
-          <div class="layer-items">
-            <div class="focus-item">Meet the Moments</div>
-            <div class="focus-item">100 Stories</div>
-            <div class="focus-item">EV Historians</div>
-            <div class="focus-item">Human Stories</div>
-          </div>
-        </div>
+    <!-- Header -->
+    <div class="focus-map-header reveal">
+      <p class="label">EV100 Centennial Program</p>
+      <h2>Focus Map</h2>
+    </div>
 
-        <div class="focus-bridge reveal reveal-delay-3">
-          <div class="bridge-line"></div>
-          <div class="bridge-label">AOTY</div>
-          <div class="bridge-line"></div>
-        </div>
+    <!-- Legend -->
+    <div class="focus-legend reveal reveal-delay-1">
+      <div class="legend-title">Layer Type</div>
+      <div class="legend-item"><span class="legend-dot" style="background: var(--purple); box-shadow: 0 0 6px rgba(123,0,255,0.5);"></span> Story</div>
+      <div class="legend-item"><span class="legend-dot" style="background: var(--red); box-shadow: 0 0 6px rgba(229,32,46,0.5);"></span> Experience</div>
+      <div class="legend-item"><span class="legend-dot" style="background: var(--cyan); box-shadow: 0 0 6px rgba(0,180,216,0.5);"></span> Product / Ecosystem</div>
+    </div>
 
-        <div class="focus-layer">
-          <div class="layer-header">
-            <span class="layer-type">Experience</span>
-          </div>
-          <div class="layer-items">
-            <div class="focus-item highlight">AOTY Concerts</div>
-            <div class="focus-item highlight">AOTY Summer Sessions</div>
-            <div class="focus-item">Future of Audio Events</div>
-            <div class="focus-item">Future of Audio Workshops</div>
-            <div class="focus-item">Wall of Sound</div>
-            <div class="focus-item">Future of Audio Community</div>
-          </div>
-        </div>
+    <!-- Axis poles -->
+    <div class="axis-pole axis-pole--moments reveal reveal-delay-2">MOMENTS</div>
+    <div class="axis-pole axis-pole--future reveal reveal-delay-3">FUTURE</div>
+    <div class="axis-pole axis-pole--heritage reveal reveal-delay-3">HERITAGE</div>
 
-        <div class="focus-layer">
-          <div class="layer-header">
-            <span class="layer-type">Product / Ecosystem</span>
-          </div>
-          <div class="layer-items">
-            <div class="focus-item">Moments Product Videos</div>
-            <div class="focus-item">AOTY Finalists</div>
-            <div class="focus-item">Gen EV TikTok</div>
-            <div class="focus-item">Gen EV</div>
-          </div>
-        </div>
+    <!-- Ring System -->
+    <div class="ring-system reveal" id="ringSystem">
+      <div class="ring ring--outer"></div>
+      <div class="ring ring--mid"></div>
+      <div class="ring ring--inner"></div>
+      <div class="ring ring--core"><span>HUMAN<br>STORIES</span></div>
+
+      <!-- Activity labels -->
+      <div class="act-labels">
+        <!-- Story layer (inner ring) -->
+        <div class="act-label act-label--story" style="top: 30%; left: 38%;" data-delay="0.6">Meet the Moments</div>
+        <div class="act-label act-label--story" style="top: 30%; left: 62%;" data-delay="0.7">AotY Finalists</div>
+        <div class="act-label act-label--story" style="top: 62%; left: 36%;" data-delay="0.8">EV Historians</div>
+        <div class="act-label act-label--story" style="top: 62%; left: 58%;" data-delay="0.9">100 Stories</div>
+
+        <!-- Experience layer (middle ring) -->
+        <div class="act-label act-label--experience" style="top: 16%; left: 60%;" data-delay="1.0">AotY Concerts</div>
+        <div class="act-label act-label--experience" style="top: 36%; left: 78%;" data-delay="1.1">Summer Sessions</div>
+        <div class="act-label act-label--experience" style="top: 48%; left: 22%;" data-delay="1.2">Wall of Sound</div>
+        <div class="act-label act-label--experience" style="top: 58%; left: 75%;" data-delay="1.3">Gen EV</div>
+        <div class="act-label act-label--experience" style="top: 72%; left: 72%;" data-delay="1.4">Gen EV TikTok</div>
+
+        <!-- Product / Ecosystem layer (outer ring) -->
+        <div class="act-label act-label--product" style="top: 28%; left: 15%;" data-delay="1.5">Moments Videos</div>
+        <div class="act-label act-label--product" style="top: 76%; left: 28%;" data-delay="1.6">Audio Events</div>
+        <div class="act-label act-label--product" style="top: 85%; left: 48%;" data-delay="1.7">Audio Workshops</div>
+        <div class="act-label act-label--product" style="top: 80%; left: 68%;" data-delay="1.8">Audio Community</div>
       </div>
     </div>
   </section>
@@ -1093,199 +1430,191 @@
   <!-- ============================================================
        SCENE 06 — ARTIST OF THE YEAR
   ============================================================ -->
-  <section class="scene scene-06" id="artist-of-the-year">
+  <section class="scene scene-06" id="artist-of-the-year" style="padding-top: 120px; padding-bottom: 120px;">
+    <div class="scene-bg"></div>
+    <div class="floating-orb" style="width: clamp(120px, 18vw, 280px); right: -3%; top: 20%; opacity: 0.3; animation: float-slow 14s ease-in-out infinite;">
+      <img src="assets/orb-purple.png" alt="">
+    </div>
     <div class="scene-content">
       <p class="label reveal">What EV100 Looks Like</p>
-<h2 class="headline reveal reveal-delay-1" style="margin-top: 16px; font-size: clamp(36px, 6vw, 72px);">ARTIST OF THE YEAR</h2>
-<p class="subheadline reveal reveal-delay-1" style="margin-top: 8px; color: var(--ev-blue);">A GLOBAL COMPETITION</p>
+      <h2 class="headline reveal reveal-delay-1" style="margin-top: 16px; font-size: clamp(36px, 6vw, 72px);">ARTIST OF THE YEAR</h2>
+      <p class="subheadline reveal reveal-delay-1" style="margin-top: 8px; color: var(--cyan);">A GLOBAL COMPETITION</p>
 
-<div class="aoty-badge reveal reveal-delay-2" style="margin-top: 40px;">
-  <span>THE LIGHTNING BOLT</span>
-</div>
+      <div class="aoty-badge reveal reveal-delay-2" style="margin-top: 40px;">
+        <span>THE LIGHTNING BOLT</span>
+      </div>
 
-<div class="filter-check reveal reveal-delay-2" style="margin-top: 32px;">
-  <div class="filter-check-item">
-    <span class="filter-check-label">Future-focused:</span>
-    <span class="filter-check-text">We're surfacing the next generation, not replaying the past.</span>
-  </div>
-  <div class="filter-check-item">
-    <span class="filter-check-label">People-centered:</span>
-    <span class="filter-check-text">The artist is the entire story.</span>
-  </div>
-  <div class="filter-check-item">
-    <span class="filter-check-label">Genuinely original:</span>
-    <span class="filter-check-text">A centennial brand turning its biggest birthday into a platform for unknowns.</span>
-  </div>
-</div>
+      <div class="filter-check reveal reveal-delay-2" style="margin-top: 32px;">
+        <div class="filter-check-item">
+          <span class="filter-check-label">Future-focused: </span>
+          <span class="filter-check-text">We're surfacing the next generation, not replaying the past.</span>
+        </div>
+        <div class="filter-check-item">
+          <span class="filter-check-label">People-centered: </span>
+          <span class="filter-check-text">The artist is the entire story.</span>
+        </div>
+        <div class="filter-check-item">
+          <span class="filter-check-label">Genuinely original: </span>
+          <span class="filter-check-text">A centennial brand turning its biggest birthday into a platform for unknowns.</span>
+        </div>
+      </div>
 
-<p class="body-text reveal reveal-delay-3" style="margin-top: 32px; color: var(--text-primary);">
-  A global open call inviting artists at any level, any genre to show the world what they sound like right now. Full production, stripped-back acoustic, a beat made in a bedroom, a live band in a warehouse — it doesn't matter how they get there. What matters is that the performance is theirs and it hits.
-</p>
+      <p class="body-text reveal reveal-delay-3" style="margin-top: 32px; color: var(--text-primary);">
+        A global open call inviting artists at any level, any genre to show the world what they sound like right now. Full production, stripped-back acoustic, a beat made in a bedroom, a live band in a warehouse — it doesn't matter how they get there. What matters is that the performance is theirs and it hits.
+      </p>
 
-<div class="aoty-pipeline reveal reveal-delay-3" style="margin-top: 40px;">
-  <div class="pipeline-step">
-    <div class="pipeline-num">01</div>
-    <div class="pipeline-text">Open Submissions</div>
-  </div>
-  <div class="pipeline-arrow">→</div>
-  <div class="pipeline-step">
-    <div class="pipeline-num">02</div>
-    <div class="pipeline-text">Internal Curation</div>
-  </div>
-  <div class="pipeline-arrow">→</div>
-  <div class="pipeline-step">
-    <div class="pipeline-num">03</div>
-    <div class="pipeline-text">Regional Showcases</div>
-  </div>
-  <div class="pipeline-arrow">→</div>
-  <div class="pipeline-step">
-    <div class="pipeline-num">04</div>
-    <div class="pipeline-text">Fan Voting</div>
-  </div>
-  <div class="pipeline-arrow">→</div>
-  <div class="pipeline-step">
-    <div class="pipeline-num">05</div>
-    <div class="pipeline-text">Independent Panel</div>
-  </div>
-  <div class="pipeline-arrow">→</div>
-  <div class="pipeline-step">
-    <div class="pipeline-num">06</div>
-    <div class="pipeline-text">Global Finale</div>
-  </div>
-</div>
+      <div class="aoty-pipeline reveal reveal-delay-3" style="margin-top: 40px;">
+        <div class="pipeline-step">
+          <div class="pipeline-num">01</div>
+          <div class="pipeline-text">Open Submissions</div>
+        </div>
+        <div class="pipeline-arrow">&#8594;</div>
+        <div class="pipeline-step">
+          <div class="pipeline-num">02</div>
+          <div class="pipeline-text">Internal Curation</div>
+        </div>
+        <div class="pipeline-arrow">&#8594;</div>
+        <div class="pipeline-step">
+          <div class="pipeline-num">03</div>
+          <div class="pipeline-text">Regional Showcases</div>
+        </div>
+        <div class="pipeline-arrow">&#8594;</div>
+        <div class="pipeline-step">
+          <div class="pipeline-num">04</div>
+          <div class="pipeline-text">Fan Voting</div>
+        </div>
+        <div class="pipeline-arrow">&#8594;</div>
+        <div class="pipeline-step">
+          <div class="pipeline-num">05</div>
+          <div class="pipeline-text">Independent Panel</div>
+        </div>
+        <div class="pipeline-arrow">&#8594;</div>
+        <div class="pipeline-step">
+          <div class="pipeline-num">06</div>
+          <div class="pipeline-text">Global Finale</div>
+        </div>
+      </div>
 
-<div class="aoty-position reveal reveal-delay-4" style="margin-top: 40px;">
-  <p class="body-text" style="font-size: 20px; color: var(--text-primary);">
-    EV is the facilitator, never the judge. We build the stage. Fans and partners decide.
-  </p>
-  <p class="body-text" style="margin-top: 16px;">
-    Content Engine: every submission is a piece of content. Every finalist has a story. The competition itself becomes a months-long narrative.
-  </p>
-  <p class="body-text" style="margin-top: 16px;">
-    The Partnership: format designed for TV, streaming, label partners. Reach beyond our marketing budget.
-  </p>
-</div>
+      <div class="reveal reveal-delay-4" style="margin-top: 40px;">
+        <p class="body-text" style="font-size: 20px; color: var(--text-primary);">
+          EV is the facilitator, never the judge. We build the stage. Fans and partners decide.
+        </p>
+        <p class="body-text" style="margin-top: 16px;">
+          Content Engine: every submission is a piece of content. Every finalist has a story. The competition itself becomes a months-long narrative.
+        </p>
+        <p class="body-text" style="margin-top: 16px;">
+          The Partnership: format designed for TV, streaming, label partners. Reach beyond our marketing budget.
+        </p>
+      </div>
 
-<p class="reveal reveal-delay-5" style="margin-top: 40px; font-size: 20px; font-style: italic; color: var(--text-primary);">
-  That's one moment. EV100 is a year of them.
-</p>
+      <p class="reveal reveal-delay-5" style="margin-top: 40px; font-size: 20px; font-style: italic; color: var(--text-primary); font-family: var(--font-body);">
+        That's one moment. EV100 is a year of them.
+      </p>
     </div>
   </section>
 
   <!-- ============================================================
        SCENE 07 — THE PROGRAM
   ============================================================ -->
-  <section class="scene scene-07" id="program">
+  <section class="scene scene-07" id="program" style="padding-top: 120px; padding-bottom: 120px;">
+    <div class="scene-bg"></div>
+    <div class="floating-ring" style="width: clamp(80px, 12vw, 160px); left: -4%; top: 30%; opacity: 0.2; animation: spin-slow 40s linear infinite;">
+      <img src="assets/ring-gray.png" alt="">
+    </div>
     <div class="scene-content">
       <p class="label reveal">The Program</p>
-<h2 class="subheadline reveal reveal-delay-1" style="margin-top: 16px;">HOW 2026–2027 UNFOLDS</h2>
+      <h2 class="subheadline reveal reveal-delay-1" style="margin-top: 16px;">HOW 2026-2027 UNFOLDS</h2>
 
-<div class="timeline reveal reveal-delay-2" style="margin-top: 48px;">
-  <div class="timeline-phase">
-    <div class="timeline-marker"></div>
-    <div class="timeline-period">H2 2026</div>
-    <h3 class="timeline-title">CLOSE THE CHAPTER</h3>
-    <p class="timeline-desc">Heritage storytelling wraps — 100 Stories on internal channels + LinkedIn. Employee submissions. Competition opens. Anticipation builds.</p>
-  </div>
-  <div class="timeline-phase">
-    <div class="timeline-marker"></div>
-    <div class="timeline-period">Q1 2027</div>
-    <h3 class="timeline-title">THE CENTENNIAL OPENS</h3>
-    <p class="timeline-desc">New brand identity launches through EV100. Regional showcases begin. Content engine at full velocity.</p>
-  </div>
-  <div class="timeline-phase">
-    <div class="timeline-marker"></div>
-    <div class="timeline-period">2027</div>
-    <h3 class="timeline-title">FULL CENTENNIAL YEAR</h3>
-    <p class="timeline-desc">Competition arc builds regional → global. EV residencies. Summer Sessions pop-ups. Weekly series. Product launches draft behind centennial energy. Global participation.</p>
-  </div>
-</div>
-
-<div class="content-tiers reveal reveal-delay-3" style="margin-top: 56px;">
-  <h3 class="label" style="margin-bottom: 20px;">Content Ecosystem</h3>
-  <div class="tiers-grid">
-    <div class="tier">
-      <div class="tier-level">Flagship</div>
-      <div class="tier-desc">Competition hero content</div>
-    </div>
-    <div class="tier">
-      <div class="tier-level">Depth</div>
-      <div class="tier-desc">Spotlight artists + BTS</div>
-    </div>
-    <div class="tier">
-      <div class="tier-level">Breadth</div>
-      <div class="tier-desc">Community stories + UGC</div>
-    </div>
-    <div class="tier">
-      <div class="tier-level">Foundation</div>
-      <div class="tier-desc">Heritage + internal</div>
-    </div>
-    <div class="tier">
-      <div class="tier-level">Commerce</div>
-      <div class="tier-desc">Product launches</div>
-    </div>
-  </div>
-  <p class="body-text" style="margin-top: 24px; font-size: 15px;">
-    Each tier has its own channel personality. The system produces volume. The filter ensures quality.
-  </p>
-</div>
-
-<!-- External / Mixternal Ownership -->
-<div class="ownership-split reveal reveal-delay-4" style="margin-top: 72px;">
-  <h3 class="label" style="margin-bottom: 24px;">Program Ownership</h3>
-  <div class="ownership-grid">
-    <div class="ownership-col ownership-external">
-      <div class="ownership-header" style="color: var(--ev-red);">EXTERNAL</div>
-      <div class="ownership-items">
-        <div class="ownership-lead">
-          <span class="ownership-num">1.</span> "Artist of the Year" story
+      <div class="timeline reveal reveal-delay-2" style="margin-top: 48px;">
+        <div class="timeline-phase">
+          <div class="timeline-marker"></div>
+          <div class="timeline-period">H2 2026</div>
+          <h3 class="timeline-title">CLOSE THE CHAPTER</h3>
+          <p class="timeline-desc">Heritage storytelling wraps — 100 Stories on internal channels + LinkedIn. Employee submissions. Competition opens. Anticipation builds.</p>
         </div>
-        <div class="ownership-lead">
-          <span class="ownership-num">2.</span> "Meet the Moments" campaign
+        <div class="timeline-phase">
+          <div class="timeline-marker"></div>
+          <div class="timeline-period">Q1 2027</div>
+          <h3 class="timeline-title">THE CENTENNIAL OPENS</h3>
+          <p class="timeline-desc">New brand identity launches through EV100. Regional showcases begin. Content engine at full velocity.</p>
+        </div>
+        <div class="timeline-phase">
+          <div class="timeline-marker"></div>
+          <div class="timeline-period">2027</div>
+          <h3 class="timeline-title">FULL CENTENNIAL YEAR</h3>
+          <p class="timeline-desc">Competition arc builds regional to global. EV residencies. Summer Sessions pop-ups. Weekly series. Product launches draft behind centennial energy. Global participation.</p>
         </div>
       </div>
-      <ul class="ownership-details">
-        <li>Full social media calendar</li>
-        <li>Multi-channel storytelling</li>
-        <li>High-volume of User-Generated Content</li>
-        <li>"Moments" at the center; "Future" as a new direction; "Heritage" as supporting content</li>
-      </ul>
-    </div>
 
-    <div class="ownership-col ownership-mixternal">
-      <div class="ownership-header" style="color: var(--ev-purple);">MIXTERNAL</div>
-      <div class="ownership-items">
-        <div class="ownership-lead">
-          <span class="ownership-num">1.</span> "100 Stories for 100 Years"
+      <div class="reveal reveal-delay-3" style="margin-top: 56px;">
+        <h3 class="label" style="margin-bottom: 20px;">Content Ecosystem</h3>
+        <div class="tiers-grid">
+          <div class="tier">
+            <div class="tier-level">Flagship</div>
+            <div class="tier-desc">Competition hero content</div>
+          </div>
+          <div class="tier">
+            <div class="tier-level">Depth</div>
+            <div class="tier-desc">Spotlight artists + BTS</div>
+          </div>
+          <div class="tier">
+            <div class="tier-level">Breadth</div>
+            <div class="tier-desc">Community stories + UGC</div>
+          </div>
+          <div class="tier">
+            <div class="tier-level">Foundation</div>
+            <div class="tier-desc">Heritage + internal</div>
+          </div>
+          <div class="tier">
+            <div class="tier-level">Commerce</div>
+            <div class="tier-desc">Product launches</div>
+          </div>
         </div>
-        <div class="ownership-lead">
-          <span class="ownership-num">2.</span> "Our Moments" campaign — internal &amp; HR-lead
+        <p class="body-text" style="margin-top: 24px; font-size: 15px;">
+          Each tier has its own channel personality. The system produces volume. The filter ensures quality.
+        </p>
+      </div>
+
+      <!-- External / Mixternal Ownership -->
+      <div class="reveal reveal-delay-4" style="margin-top: 72px;">
+        <h3 class="label" style="margin-bottom: 24px;">Program Ownership</h3>
+        <div class="ownership-grid">
+          <div class="ownership-col ownership-external">
+            <div class="ownership-header" style="color: var(--red);">EXTERNAL</div>
+            <div class="ownership-items">
+              <div class="ownership-lead"><span class="ownership-num">1.</span> "Artist of the Year" story</div>
+              <div class="ownership-lead"><span class="ownership-num">2.</span> "Meet the Moments" campaign</div>
+            </div>
+            <ul class="ownership-details">
+              <li>Full social media calendar</li>
+              <li>Multi-channel storytelling</li>
+              <li>High-volume of User-Generated Content</li>
+              <li>"Moments" at the center; "Future" as a new direction; "Heritage" as supporting content</li>
+            </ul>
+          </div>
+
+          <div class="ownership-col ownership-mixternal">
+            <div class="ownership-header" style="color: var(--purple);">MIXTERNAL</div>
+            <div class="ownership-items">
+              <div class="ownership-lead"><span class="ownership-num">1.</span> "100 Stories for 100 Years"</div>
+              <div class="ownership-lead"><span class="ownership-num">2.</span> "Our Moments" campaign — internal &amp; HR-lead</div>
+            </div>
+            <ul class="ownership-details">
+              <li>Regular town hall segments from mid-2026 onwards</li>
+              <li>Content series and channel strategy allowing more spotlight on the Team</li>
+              <li>Reward employee engagement</li>
+            </ul>
+          </div>
         </div>
       </div>
-      <ul class="ownership-details">
-        <li>Regular town hall segments from mid-2026 onwards</li>
-        <li>Content series and channel strategy allowing more spotlight on the Team</li>
-        <li>Reward employee engagement</li>
-      </ul>
-    </div>
-  </div>
-</div>
     </div>
   </section>
-
-  <!-- ============================================================
-       FOOTER
-  ============================================================ -->
-  <footer class="site-footer">
-    <img src="assets/ev-logo-white.svg" alt="Electro-Voice" style="height: 18px; opacity: 0.4;">
-    <span class="footer-text">EV100 Centennial Program — Confidential</span>
-  </footer>
 
   <!-- ============================================================
        JAVASCRIPT
   ============================================================ -->
   <script>
-    // --- Navigation scroll highlighting ---
+    // === Navigation scroll highlighting ===
     const navItems = document.querySelectorAll('.nav-item');
     const sections = document.querySelectorAll('.scene');
 
@@ -1297,11 +1626,11 @@
           if (activeItem) activeItem.classList.add('active');
         }
       });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.35 });
 
     sections.forEach(section => navObserver.observe(section));
 
-    // --- Click to jump ---
+    // === Click-to-jump nav ===
     navItems.forEach(item => {
       item.addEventListener('click', (e) => {
         e.preventDefault();
@@ -1311,21 +1640,21 @@
       });
     });
 
-    // --- Scroll-triggered reveals ---
+    // === Scroll-triggered reveals ===
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    // --- Count-up animation for stat numbers ---
+    // === Count-up animation for stat numbers ===
     function animateCountUp(el) {
       const target = parseInt(el.getAttribute('data-count'));
-      const duration = 1500;
+      const duration = 1800;
       const start = performance.now();
       function update(now) {
         const elapsed = now - start;
@@ -1348,38 +1677,69 @@
 
     document.querySelectorAll('.stat-number[data-count]').forEach(el => countObserver.observe(el));
 
-    // --- Word clouds ---
-    const weSayWords = ['CONTENT', 'BRAND', 'PRODUCT', 'CAMPAIGN', 'EVENTS', 'STORYTELLING', 'SOCIAL', 'HISTORY', 'HERITAGE', 'CENTENNIAL', 'CELEBRATION', 'INNOVATION'];
-    const theyFeelWords = ['BELONGING', 'TRUST', 'MEANING', 'MUSIC', 'MOMENTS', 'RESPECT', 'CRAFT', 'FUTURE', 'COMMUNITY', 'PASSION', 'EXPERIENCE', 'ARTISTS'];
-
-    function populateCloud(containerId, words) {
-      const container = document.getElementById(containerId);
-      words.forEach((word, i) => {
-        const el = document.createElement('span');
-        el.className = 'cloud-word';
-        el.textContent = word;
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(10px)';
-        el.style.transitionDelay = `${i * 0.08}s`;
-        container.appendChild(el);
-      });
-    }
-
-    populateCloud('cloudWeSay', weSayWords);
-    populateCloud('cloudTheyFeel', theyFeelWords);
-
-    const cloudObserver = new IntersectionObserver((entries) => {
+    // === Word cloud reveal with stagger ===
+    const wordCloudObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.querySelectorAll('.cloud-word').forEach(w => {
-            w.style.opacity = '1';
-            w.style.transform = 'translateY(0)';
+          const words = entry.target.querySelectorAll('.cloud-word');
+          words.forEach(word => {
+            const delay = parseFloat(word.dataset.delay || 0.3) * 1000;
+            setTimeout(() => {
+              word.classList.add('visible');
+              word.style.animationDelay = word.dataset.delay + 's';
+            }, delay);
           });
+          wordCloudObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    const wordCloudSection = document.getElementById('wordCloudSection');
+    if (wordCloudSection) wordCloudObserver.observe(wordCloudSection);
+
+    // === Focus Map label reveal with stagger ===
+    const focusMapObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const labels = entry.target.querySelectorAll('.act-label');
+          labels.forEach(label => {
+            const delay = parseFloat(label.dataset.delay || 0.6) * 1000;
+            setTimeout(() => {
+              label.classList.add('visible');
+            }, delay);
+          });
+
+          // Also reveal axis poles
+          document.querySelectorAll('.axis-pole').forEach(pole => {
+            pole.classList.add('visible');
+          });
+
+          focusMapObserver.unobserve(entry.target);
         }
       });
     }, { threshold: 0.3 });
 
-    document.querySelectorAll('.word-clouds').forEach(el => cloudObserver.observe(el));
+    const ringSystem = document.getElementById('ringSystem');
+    if (ringSystem) focusMapObserver.observe(ringSystem);
+
+    // === Parallax-like background shift on scroll ===
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          const bgs = document.querySelectorAll('.scene-bg');
+          bgs.forEach((bg, i) => {
+            const section = bg.parentElement;
+            const rect = section.getBoundingClientRect();
+            const offset = rect.top / window.innerHeight;
+            bg.style.transform = bg.style.transform.replace(/translateY\([^)]*\)/, '') + ` translateY(${offset * 30}px)`;
+          });
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
   </script>
 
 </body>
