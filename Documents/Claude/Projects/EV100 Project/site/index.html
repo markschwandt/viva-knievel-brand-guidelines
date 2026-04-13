@@ -102,7 +102,6 @@
 
     /* ============================================================
        PHOTOGRAPHIC GRADIENT BACKGROUNDS
-       Using the actual deck image with CSS transforms per section
     ============================================================ */
     .scene-bg {
       position: absolute;
@@ -358,7 +357,8 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      overflow: hidden;
+      overflow: visible;
+      padding: 80px 60px 80px 100px;
     }
 
     .scene-01 .scene-bg {
@@ -366,10 +366,7 @@
       animation: gradient-drift 16s ease-in-out infinite alternate;
     }
 
-    .scene-01 {
-      padding: 80px 60px;
-    }
-
+    /* Hide the old floating orb element */
     .hero-orb {
       display: none;
     }
@@ -377,25 +374,25 @@
     .hero-100 {
       position: relative;
       display: inline-block;
+      overflow: visible;
     }
 
+    /* Orb sits on top of the "1" in 100 */
     .hero-orb-dot {
       position: absolute;
-      width: 0.55em;
-      height: 0.55em;
+      width: 0.5em;
+      height: 0.5em;
       object-fit: contain;
-      bottom: 95%;
-      left: -0.05em;
+      bottom: 100%;
+      left: 0.05em;
       opacity: 0.85;
       filter: drop-shadow(0 0 30px rgba(123, 0, 255, 0.6));
       z-index: 5;
     }
 
-    /* Ensure hero doesn't clip the orb above the text */
-    .scene-01 { overflow: visible; }
+    /* Overflow visible chain so orb is not clipped */
     .scene-01 .scene-content { overflow: visible; }
     .hero-title { overflow: visible; }
-    .hero-100 { overflow: visible; }
 
     .hero-title {
       font-family: var(--font-display);
@@ -528,9 +525,9 @@
     .filter-word {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(36px, 5vw, 72px);
+      font-size: clamp(32px, 4.5vw, 64px);
       text-transform: uppercase;
-      line-height: 1.15;
+      line-height: 1.2;
       letter-spacing: -1px;
     }
 
@@ -743,7 +740,7 @@
     .focus-map-header {
       position: absolute;
       top: clamp(24px, 4vh, 48px);
-      left: 240px;
+      left: 100px;
       z-index: 10;
     }
 
@@ -764,8 +761,8 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      width: min(60vh, 45vw);
-      height: min(60vh, 45vw);
+      width: min(55vh, 40vw);
+      height: min(55vh, 40vw);
       z-index: 2;
     }
 
@@ -902,11 +899,11 @@
       background: linear-gradient(90deg, rgba(255,255,255,0.15), transparent);
     }
 
-    .axis-pole--moments { top: 18%; left: 240px; color: var(--text-secondary); }
+    .axis-pole--moments { top: 18%; left: 100px; color: var(--text-secondary); }
     .axis-pole--moments::after { top: 50%; left: 110%; width: clamp(16px, 4vw, 60px); }
     .axis-pole--future { top: 50%; right: 60px; color: var(--text-primary); }
     .axis-pole--future::after { top: 50%; right: 110%; width: clamp(16px, 4vw, 60px); background: linear-gradient(270deg, rgba(255,255,255,0.15), transparent); }
-    .axis-pole--heritage { bottom: 12%; left: 240px; color: var(--text-muted); }
+    .axis-pole--heritage { bottom: 12%; left: 100px; color: var(--text-muted); }
     .axis-pole--heritage::after { top: 50%; left: 110%; width: clamp(16px, 3vw, 40px); }
 
     /* Legend */
@@ -948,6 +945,7 @@
     .scene-06 {
       height: auto;
       min-height: auto;
+      overflow: hidden;
     }
 
     .scene-06 .scene-bg {
@@ -955,12 +953,20 @@
       background-position: right top;
     }
 
-    .scene-06 .floating-orb {
-      width: clamp(120px, 18vw, 280px);
-      right: -3%;
-      top: 20%;
-      opacity: 0.3;
-      animation: float-slow 14s ease-in-out infinite;
+    /* Scene-06 content constrained to left side for video float */
+    .scene-06 .scene-content {
+      max-width: 55%;
+    }
+
+    /* Right-side floating video */
+    .aoty-mosaic-float {
+      position: absolute;
+      right: 60px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40%;
+      max-width: 500px;
+      z-index: 2;
     }
 
     .aoty-videos {
@@ -1050,6 +1056,7 @@
     .scene-07 {
       height: auto;
       min-height: auto;
+      overflow: hidden;
     }
 
     .scene-07 .scene-bg {
@@ -1232,6 +1239,7 @@
     @media (max-width: 768px) {
       .side-nav { display: none; }
       .scene { padding: 48px 20px; }
+      .scene-01 { padding: 48px 20px; }
       .tiers-grid { grid-template-columns: 1fr 1fr; }
       .pipeline-arrow { display: none; }
       .aoty-pipeline { flex-direction: column; align-items: stretch; }
@@ -1239,6 +1247,23 @@
       .ring-system { width: 90vw; height: 90vw; }
       .focus-legend { display: none; }
       .hero-title { letter-spacing: -4px; }
+      .focus-map-header { left: 20px; }
+      .axis-pole--moments { left: 20px; }
+      .axis-pole--heritage { left: 20px; }
+
+      /* Stack AOTY video below content on mobile */
+      .scene-06 .scene-content {
+        max-width: 100%;
+      }
+      .aoty-mosaic-float {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 40px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1394,7 +1419,7 @@
         <strong>It is all about living in the Moment.</strong>
       </p>
 
-      <!-- WORD CLOUD — Spatially positioned, ported from Focus Map Interactive -->
+      <!-- WORD CLOUD -->
       <div class="word-cloud-section reveal reveal-delay-3" id="wordCloudSection">
         <div class="word-map-container">
           <!-- LEFT: What We Say -->
@@ -1523,12 +1548,19 @@
   ============================================================ -->
   <section class="scene scene-06" id="artist-of-the-year" style="padding-top: 120px; padding-bottom: 120px;">
     <div class="scene-bg"></div>
-    <div class="floating-orb" style="width: clamp(120px, 18vw, 280px); right: -3%; top: 20%; opacity: 0.3; animation: float-slow 14s ease-in-out infinite;">
-      <img src="assets/orb-purple.png" alt="">
+
+    <!-- Artist Mosaic Video — positioned right side -->
+    <div class="aoty-mosaic-float">
+      <div class="aoty-video-wrapper">
+        <video class="aoty-video" autoplay muted loop playsinline>
+          <source src="assets/artist-mosaic.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
+
     <div class="scene-content">
       <p class="label reveal">What EV100 Looks Like</p>
-      <h2 class="headline reveal reveal-delay-1" style="margin-top: 16px; font-size: clamp(36px, 6vw, 72px);">ARTIST OF THE YEAR</h2>
+      <h2 class="headline reveal reveal-delay-1" style="margin-top: 16px;">ARTIST OF THE YEAR</h2>
       <p class="subheadline reveal reveal-delay-1" style="margin-top: 8px; color: var(--cyan);">A GLOBAL COMPETITION</p>
 
       <div class="aoty-badge reveal reveal-delay-2" style="margin-top: 40px;">
@@ -1601,15 +1633,6 @@
       <p class="reveal reveal-delay-5" style="margin-top: 40px; font-size: 20px; font-style: italic; color: var(--text-primary); font-family: var(--font-body);">
         That's one moment. EV100 is a year of them.
       </p>
-
-      <!-- Artist Mosaic Video -->
-      <div class="reveal reveal-delay-5" style="margin-top: 56px;">
-        <div class="aoty-video-wrapper">
-          <video class="aoty-video" autoplay muted loop playsinline>
-            <source src="assets/artist-mosaic.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1618,9 +1641,6 @@
   ============================================================ -->
   <section class="scene scene-07" id="program" style="padding-top: 120px; padding-bottom: 120px;">
     <div class="scene-bg"></div>
-    <div class="floating-ring" style="width: clamp(80px, 12vw, 160px); left: -4%; top: 30%; opacity: 0.2; animation: spin-slow 40s linear infinite;">
-      <img src="assets/ring-gray.png" alt="">
-    </div>
     <div class="scene-content">
       <p class="label reveal">The Program</p>
       <h2 class="subheadline reveal reveal-delay-1" style="margin-top: 16px;">HOW 2026-2027 UNFOLDS</h2>
