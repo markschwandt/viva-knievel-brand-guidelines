@@ -523,12 +523,19 @@
       text-transform: uppercase;
       line-height: 1.05;
       letter-spacing: -2px;
+    }
+
+    .filter-gradient {
       background: linear-gradient(135deg, var(--red), var(--magenta), var(--purple), var(--red));
       background-size: 300% 300%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       animation: gradient-text-shift 8s ease-in-out infinite;
+    }
+
+    .filter-white {
+      color: var(--text-primary);
     }
 
     @keyframes gradient-text-shift {
@@ -1342,9 +1349,9 @@
     <div class="scene-content">
       <p class="label reveal">The Creative Filter</p>
       <div class="filter-words">
-        <h2 class="filter-word reveal">FUTURE-FOCUSED.</h2>
-        <h2 class="filter-word reveal reveal-delay-2">PEOPLE-CENTERED.</h2>
-        <h2 class="filter-word reveal reveal-delay-4">GENUINELY ORIGINAL.</h2>
+        <h2 class="filter-word reveal"><span class="filter-gradient">FUTURE-</span><span class="filter-white">FOCUSED.</span></h2>
+        <h2 class="filter-word reveal reveal-delay-2"><span class="filter-gradient">PEOPLE-</span><span class="filter-white">CENTERED.</span></h2>
+        <h2 class="filter-word reveal reveal-delay-4"><span class="filter-gradient">GENUINELY</span> <span class="filter-white">ORIGINAL.</span></h2>
       </div>
       <p class="body-text reveal reveal-delay-5" style="margin-top: 48px;">
         These are the three tests for every decision in the program. Every activation, every piece of content, every partnership gets measured against them.
