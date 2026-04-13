@@ -409,6 +409,81 @@
       letter-spacing: -1px;
       color: rgba(255, 255, 255, 0.08);
     }
+
+    /* ============================================================
+       SCENE 02 — CASE STUDIES & STATS
+    ============================================================ */
+    .case-studies {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 56px;
+    }
+    .case-study {
+      padding: 32px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+    }
+    .case-study-brand {
+      font-family: var(--font-headline);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--ev-red);
+      margin-bottom: 12px;
+    }
+    .stat-number {
+      display: inline;
+    }
+    .stat-suffix {
+      display: inline;
+      font-family: var(--font-headline);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 900;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+    .case-study-detail {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-top: 16px;
+    }
+
+    /* ============================================================
+       SCENE 03 — THE FILTER
+    ============================================================ */
+    .filter-words {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .filter-word {
+      font-family: var(--font-headline);
+      font-size: clamp(40px, 7vw, 88px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, var(--ev-red), var(--ev-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .filter-question {
+      font-size: 22px;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
   </style>
 </head>
 <body>
@@ -470,10 +545,31 @@
   ============================================================ -->
   <section class="scene scene-02" id="opportunity">
     <div class="scene-content">
-      <div class="placeholder-content">
-        <span class="placeholder-tag reveal">Scene 02</span>
-        <h2 class="placeholder-title reveal reveal-delay-1">The Opportunity</h2>
+      <p class="label reveal">The Opportunity</p>
+      <h2 class="headline reveal reveal-delay-1" style="margin-top: 16px;">THIS ISN'T A BIRTHDAY.<br>IT'S AN OPPORTUNITY.</h2>
+      <p class="body-text reveal reveal-delay-2" style="margin-top: 32px;">
+        Centennials celebrate the company. But nobody outside the company cares.<br><br>
+        The brands that won their centennials did the opposite — they made it about the people.
+      </p>
+      <div class="case-studies reveal reveal-delay-3" style="margin-top: 56px;">
+        <div class="case-study">
+          <div class="case-study-brand">OREO 100</div>
+          <div class="stat-number" data-count="433">0</div>
+          <div class="stat-suffix">M</div>
+          <div class="stat-label">earned impressions</div>
+          <p class="case-study-detail">100 days of real-time creative → more than any paid campaign in brand history.</p>
+        </div>
+        <div class="case-study">
+          <div class="case-study-brand">HARLEY-DAVIDSON 100</div>
+          <div class="stat-number" data-count="250">0</div>
+          <div class="stat-suffix">,000</div>
+          <div class="stat-label">riders given the stage</div>
+          <p class="case-study-detail">A rally the company didn't headline — the community did.</p>
+        </div>
       </div>
+      <p class="body-text reveal reveal-delay-4" style="margin-top: 48px; font-style: italic; color: var(--text-primary);">
+        EV100 is the moment Electro-Voice earns cultural relevance, floods the market with content, and becomes top-of-mind for the next generation.
+      </p>
     </div>
   </section>
 
@@ -482,10 +578,19 @@
   ============================================================ -->
   <section class="scene scene-03" id="filter">
     <div class="scene-content">
-      <div class="placeholder-content">
-        <span class="placeholder-tag reveal">Scene 03</span>
-        <h2 class="placeholder-title reveal reveal-delay-1">The Filter</h2>
+      <p class="label reveal">The Creative Filter</p>
+      <div class="filter-words">
+        <h2 class="filter-word reveal">FUTURE-FOCUSED.</h2>
+        <h2 class="filter-word reveal reveal-delay-2">PEOPLE-CENTERED.</h2>
+        <h2 class="filter-word reveal reveal-delay-4">GENUINELY ORIGINAL.</h2>
       </div>
+      <p class="body-text reveal reveal-delay-5" style="margin-top: 48px;">
+        These are the three tests for every decision in the program. Every activation, every piece of content, every partnership gets measured against them.
+      </p>
+      <p class="filter-question reveal reveal-delay-5" style="margin-top: 32px;">
+        <em>Does this story center a creator — or does it center us?</em><br>
+        <span style="color: var(--text-secondary);">If it centers us, it goes back.</span>
+      </p>
     </div>
   </section>
 
@@ -577,6 +682,32 @@
     }, { threshold: 0.15 });
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // --- Count-up animation for stat numbers ---
+    function animateCountUp(el) {
+      const target = parseInt(el.getAttribute('data-count'));
+      const duration = 1500;
+      const start = performance.now();
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(target * eased).toLocaleString();
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.counted) {
+          entry.target.dataset.counted = 'true';
+          animateCountUp(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-number[data-count]').forEach(el => countObserver.observe(el));
   </script>
 
 </body>
